@@ -1,6 +1,6 @@
 # Sales dashboards by role
 
-The dashboards each role in sales opens first thing every working day. A team lead sees whether the team will hit target and the stage where its funnel breaks. A seller sees what they will earn at each slab and what each slab needs today. A manager sees which team needs them and who can take more leads. Around them sit the BU1 command centre on live data, tickets that tell a team lead where to step in, and a unified dashboard across the three business units. They were designed from calling leads myself, shadowing team leads and business heads in each unit, time-and-motion studies on the sales floor and a research review of how sales dashboards are built and read.
+The Team lead, Seller and Manager dashboards each role in sales opens first thing every working day. Each page is the short list of questions that role asks every morning, one per section, answer first. A team lead sees whether the team will hit target and the stage where its funnel breaks. A seller sees what they will earn at each slab and what each slab needs today. A manager sees which team needs them and who can take more leads. Around them sit the BU1 command centre on live data, an intervention view that tells a team lead where to step in, and a unified view across the three business units. I designed them from calling leads myself, shadowing team leads and business heads, in-person time-and-motion studies on the sales floor and a research review of how sales dashboards are built and read.
 
 `Status: Team lead, Seller and Manager dashboards live since December 2026 · BU1 command centre live since October 2026 · Intervention view experimental since December 2026 · Unified Sales view in preview` · `Users: business heads, managers, team leads, sellers, CBO` · `Stack: Python on Vercel, Postgres, Neon, HTML/JS, statsmodels`
 
@@ -9,67 +9,52 @@ The dashboards each role in sales opens first thing every working day. A team le
 
 ## The problem
 
-The [sales dashboards](sales-dashboards.md) for each business unit (BU1 / BU2 / BU3, grouped by destination) were built as one long table: every seller as a row, dozens of columns, flags in a deep dive further down. A business head could find anything in them, given time. A team lead at the start of the working day could not quickly see which of their sellers was behind pace, which customers were waiting, or whether today's commitments would cover what the team still needed.
+The [sales dashboards](sales-dashboards.md) for each business unit were built as one long table: every seller a row, dozens of columns, flags further down. A business head could find anything in them, given time. A team lead at the start of the day could not quickly see which sellers were behind pace, which customers were waiting, or whether today's commitments covered what the team still needed.
 
-Each unit had grown its own version. BU1 counted targets in bookings; BU2 and BU3 counted revenue. Conversion appeared under half a dozen names on different bases, and three different scales decided whether a seller was "on track". The CBO had to sign in to several sites and reconcile them in their head. Managers read every WhatsApp chat to find where to step in.
+Each unit had also grown its own language. BU1 counted targets in bookings, BU2 and BU3 in revenue. Conversion appeared under half a dozen names, and three different scales decided whether a seller was "on track". The CBO signed in to several sites and reconciled them in their head. Leadership said the three units were running like three separate companies. Managers read every WhatsApp chat to find where to step in.
 
-The asks came from several directions. I drew a command screen for BU1 and put it on live data for the business heads; the BU1 business head later sent their own redesign of its manager screens. The CBO wanted one view instead of several sign-ins, and later asked for the breaches view and the productivity view to be reconciled into one. Leadership pointed out that the three units were running like three separate companies. Managers wanted to stop reading chats. Each dashboard below answers one of those asks, and each changed how I built the next.
+## The design idea: one question per section, answer first
+
+Every role starts the day with a handful of questions in a fixed order, so each page is that list. The question is the section title, the answer is the first thing under it, and the detail sits one click below. A team lead does not scan a table for the problem: the page names the stage furthest below its threshold, "Funnel breaks at" that stage. Numbers open the leads behind them, so the answer can be checked and acted on in the same place.
 
 ## What it does
 
-### Team lead, Seller and Manager dashboards: one question per section, answer first
+### Team lead: will we hit target, and where does the funnel break?
 
-- **Three dashboards**: Team lead, Seller and Manager, each a list of the questions that role asks every morning, answered in order. They reconcile the BU1 command centre (rule breaks) and the [BU2 productivity dashboard](productivity-view.md) (reply speed and productive time) into one page per role, for every business unit.
-- **Where are leads dropping?**: the funnel drawn as a funnel, each step coloured against company thresholds, and "Funnel breaks at" naming the stage furthest below its threshold. Last seven days day by day, expandable to sellers.
-- **How does this month compare?**: yesterday, month to date and the same days last month for new leads, Sent, Customisation, Commit, bookings and revenue.
-- **Will we hit target?**: done, should-be-today, target and "will reach" on one pace bar. "Will reach" projects each stage from open leads and the recent pace, using how leads at that stage actually booked by month end in earlier months; the weakest stage decides. Below it, what is needed every working day at each stage. The new-lead need is capped at what a seller of that tenure gets on a good day, so the rest has to come from leads already in the pipeline.
-- **Are commits in line?**: needed per day, commits due today, commits spilled over, booked today, and bookings day by day against the daily need. Every number clicks through to its deals, with whether each booking came from a commit.
-- **What else is wrong?**: the top five problems beyond the funnel, each against a stated benchmark (customers waiting over a day, live rule breaks, sellers overloaded, slow first call, slow itinerary, reach, and a first quote priced well above what customers in that destination book). Each clicks through team lead, seller, lead.
-- **Seller productivity and response time**: productive time against an eight-hour day (talk, itinerary building, chat), WhatsApp reply and missed-call callback times as P75s against a half-hour threshold, and chats left unanswered for a day.
-- **Seller page**: what I earn now and at 100, 120 and 150% of target, with the bookings and stage counts needed per working day for each; my month against last month; who is waiting for my reply (all, over an hour, over a day), each with an "Open in DoubleTick" link; where I lose leads.
-- **Manager page**: which team needs me; will each destination hit target; who can take more leads today, from free task slots.
-- **Where to act**: a pop-up mapping each kind of problem to the place it is fixed (the CRM, DoubleTick, this view, Seller Config, Ask Dory, the supply and hotel views, or the weekly review tools).
-- **Date filter**: today, yesterday or month to date. A section menu follows the scroll.
+- **Where are leads dropping?** The funnel drawn as a funnel, each step coloured against company thresholds, with "Funnel breaks at" naming the weakest stage. The last seven days run day by day and open to sellers.
+- **Will we hit target?** Done, should-be-today, target and "will reach" on one pace bar. "Will reach" projects each stage from open leads and recent pace, using how leads at that stage booked by month end in earlier months; the weakest stage decides. Below it, what each stage needs every working day, with the new-lead need capped at what a seller of that tenure gets on a good day, so the rest has to come from the pipeline.
+- **Are commits in line?** Commits due today, commits spilled over, booked today, and bookings day by day against the daily need, each opening its deals.
+- **What else is wrong?** The top five problems beyond the funnel, each against a stated benchmark: customers waiting over a day, live rule breaks, overloaded sellers, a slow first call or itinerary, or a first quote priced well above what customers in that destination book.
+- **Who is responsive, and who is busy?** Productive time against an eight-hour day, and reply and callback times as P75s, on the [BU2 productivity dashboard](productivity-view.md)'s definitions.
+
+### Seller and Manager: what do I earn, and who needs me?
+
+- **Seller**: what I earn now and at 100, 120 and 150% of target, with the bookings and stage counts needed per working day for each; who is waiting for my reply, with a link straight into the chat; where I lose leads.
+- **Manager**: which team needs me, whether each destination will hit target, and who can take more leads today, from free task slots.
+- **Where to act**: each kind of problem mapped to the tool where it is fixed, from the CRM and DoubleTick to Seller Config and the review tools.
 
 ### BU1 command centre: one screen per role on live data
 
-- **View as**: Manager, Team lead or Seller, with a name box that filters as you type. Sellers, team leads and managers are locked to their own view; business heads and leadership can pick anyone.
-- **Manager and Team lead tabs (the Sales view)**: one table per team lead or seller with sections for Revenue, Where I stand (target, booked, pace, tag), Today's plan (booked today, Commit for today, Commit still live, required run rate, "Plan in sync" status) and Incentive (current earning, next slab, potential earning, discount or land margin against its threshold).
-- **Plan in sync**: Met, On track (run rate covers what is still needed per day), In sync (run rate plus today's commitments covers it), At risk, or No pipeline.
-- **Booked today**: coloured against this morning's required run rate, from dark red at zero to bright green above it.
-- **Flags this month**: a strip of boxes (call task closed with no call made, overdue in New, itinerary sent without a PDF, more than one PDF still in Sent, overdue in Sent, Commit with too few PDFs). Each opens its sellers, then their leads.
-- **Commit pop-up**: the leads in Commit with a column for today's commit, spillover or working-hour commit, then hot prospects by team lead and seller. A seller with no Commit but live hot prospects gets a red box that opens them.
-- **Input metrics**: average leads per seller per day, first response time and itinerary creation time (each as a P75), funnel steps and discount or margin, each against its threshold.
-- **SLA breaches**: the live worklist with the same rules as the BU1 dashboard (new lead pending too long, itinerary not created in time, sent without a PDF, customisation or Commit running too long, hot prospects ageing). A number's box is coloured when it breaches.
-- **Last ten days, day by day**: bookings and revenue per day for each team lead and seller, Sundays shaded, collapsed until opened.
-- **Destination pop-up**: clicking a country opens its live funnel (leads sitting in each stage now) and its weekly funnel movement over four rolling weeks.
-- **Seller deep dive**: the same two blocks for one seller.
-- **Daily drive**: for each team lead, the bookings still needed per day for each team incentive tier, then Commit, booked today, booked yesterday, Plan in sync and the hot-prospect funnel.
-- **Seller tab**: where I stand, my incentive slabs with what each next slab needs, my input metrics against my destination, my worklist with the biggest bucket first.
-- **Leaderboard**: live seller boards (bookings, target achievement, conversion above a minimum number of leads, land margin, AOV) with the gap to the next rank, and a team lead score built from three weighted parts: pace against target, input habits compared with destination peers (first response time, itinerary time and funnel steps, as distance from the destination median), and the share of the team's sellers on pace.
-- **Business head tab (experimental)**: periods across the page (today, yesterday, month to date, last month to date, rolling weeks, previous months), one grid of every metric, coloured against each column's comparison period. One click opens a deep dive per metric that blames only what a seller controls (attendance, handling, discount, component mix), places each seller against destination peers, and lists the smallest set of sellers who hold most of the gap. An "Actions" button asks Gemini for suggestions and drops any line containing a number that is not in the data.
-- **Seller performance, month on month**: for the business head and above only. Each seller's month-by-month record against target and conversion, set against the destination's own conversion.
-- **Update data**: re-runs every feed, with a "data as of" stamp per feed and a short quote card while it works.
+- **Scoped views**: Manager, Team lead or Seller. Each person is locked to their own view; business heads and leadership can pick anyone.
+- **Today's plan**: per team lead and seller, booked today coloured against this morning's required run rate, commits for today and still live, and whether the plan is in sync: met, on track, covered by today's commitments, at risk, or no pipeline.
+- **Flags and SLA breaches**: the month's rule breaks (a call task closed with no call, overdue in New or Sent, sent without a PDF, Commit with too few PDFs) and the live worklist, each opening its sellers, then their leads.
+- **Incentive ladders**: for each team lead, the bookings still needed per day for each team incentive tier; for each seller, what the coming slab needs.
+- **Leaderboard**: live seller boards, and a team lead score built from pace, input habits against destination peers, and the share of the team on pace.
+- **Business head deep dives**: every metric across periods, each opening a deep dive that blames only what a seller controls (attendance, handling, discount, component mix) and lists the smallest set of sellers who hold most of the gap. Gemini suggests actions; any line with a number not in the data is dropped.
 
-### Intervention view: tickets for where a lead needs a team lead
+### Intervention view: where a lead needs a team lead
 
-- **Tickets**: serious cases with one owner (the team lead, or the manager for complaints) and a deadline. Kinds: a service problem, a customer waiting a day, a seller not on the roster, ready to book, price push-back on a likely booker, a likely booker dropping out, wants another destination, an itinerary promised after a call but never sent, a customer waiting four hours, a likely booker gone quiet. The owner clicks "Take it", then "Mark done" with a one-line note.
-- **Issues**: the same signals without a deadline. They close when the lead moves on.
-- **Time limits from our own history**: reply time, itinerary after a real call, and gaps with no contact, set from what usually happens, plus the operations team's split between tickets and escalations.
-- **Filters**: business unit, destination, team lead, and role (team lead, manager, everyone). "Past the deadline" stands out.
-- **What customers ask**: one category and subcategory per lead from the customer's last messages (price, ready to pay, service problem, dropping out, wants another destination, not sorted), with a link to the chat.
-- **Destination change pilot**: a team lead raises a ticket when a customer wants a destination their team does not sell. It lands in the receiving destination's queue, where that team lead clicks "Take it" and allocates the lead in the CRM.
-- **Booking chance**: every open lead scored for its chance of booking. The tab shows how well the model ranks leads (ROC curve), predicted against actual booking rate by tenth, the check at each stage, the factors that move the chance, and whether each ticket reason goes with fewer bookings among similar leads.
-- **Privacy by design**: customer names cut to a first name and an initial, no phone numbers, no message text.
+- **Tickets and issues**: serious cases become tickets with one owner and a deadline: a service problem, a customer waiting a day, price push-back from a likely booker, a likely booker gone quiet, an itinerary promised after a call and never sent. The same signals without a deadline are issues, which close when the lead moves on.
+- **Limits from our own history**: reply, itinerary and no-contact limits set from what usually happens, and the operations team's split between tickets and escalations.
+- **Booking chance**: a logistic regression scores every open lead for its chance of booking within thirty days; the page shows its ranking, its calibration by tenth and the factors that move it.
+- **Destination change pilot**: a customer who wants a destination the team does not sell becomes a ticket in the receiving team's queue.
+- **Privacy by design**: first name and initial only, no phone numbers, no message text.
 
-### Unified Sales view (preview): one product for three business units
+### Unified Sales view: one product for three business units
 
-- **Five tabs**: Business head, Manager, Team lead, Seller, Leaderboard, covering all seven destinations.
-- **Business head**: company, unit and destination chips; headline tiles; one period grid across Leads, Target vs achievement, Revenue and efficiency, Margin, Funnel, Speed, Productivity, Calling and tools, and Rule breaks, with pop-ups for lead score, margin by component, calls by attempt and the dialer and WhatsApp split.
-- **Manager and Team lead**: the worklist first (commits due today, spilled commits, hot prospects, new leads waiting, itinerary late, sent without a PDF, customisation or Commit too long), then team or seller tables with a last-seven-days strip, inputs, productivity and live SLA breaches.
-- **Seller**: an "Act now" strip, my numbers day by day, me against my destination, incentive on my unit's own scheme, my rank in my league, my leads by stage.
-- **Leaderboard**: tenure leagues instead of one company board, a winners band instead of a podium, conversion sorted by a conservative lower bound so a lucky small base cannot top it, and input measures kept off public ranking.
-- **Filter bar on every page**: Day, Week or Month, compare with one to four earlier periods, tenure.
+- **Five pages**: Business head, Manager, Team lead, Seller and Leaderboard, across all seven destinations, under one filter bar (day, week or month, compared with up to four earlier periods, by tenure).
+- **Worklist first** for managers and team leads: commits due today, hot prospects, new leads waiting, late itineraries, then the tables.
+- **A fair leaderboard**: tenure leagues, a winners band instead of a podium, conversion sorted by a conservative lower bound so a lucky small base cannot top it, and input measures kept off public ranking.
 
 
 ### In pictures
@@ -124,43 +109,31 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 
 ## How it works
 
-**Data.** Every view reads the same engines as the sales dashboards: the CRM's stage log and task log, the leads table, the itinerary builder, the Ozonetel and Callyzer call logs, DoubleTick messages and calls, the monthly roster and targets, and the canonical bookings table. Country totals on the BU1 view use the Leadership view's bookings count, with team rows on the roster and a line for bookings made outside these teams.
-
-**Refresh.** The BU1 view runs live through today, with a quarter-hourly cron that saves the business head's period windows and the last ten days into our own store so pages open in seconds. The Team lead, Seller and Manager dashboards and the Unified preview are static: numbers are baked from each unit's own engine, bundled into the page, and checked by a script that opens every page, pop-up and filter combination looking for blank or broken cells. The Intervention view is rebuilt by a chain of scripts (pull, features, model, classify, tickets) and redeployed.
-
-**Who sees what.** The BU1 view uses the BU1 dashboard's sign-in. Business heads of the other units get a session that opens only this page. Sellers, team leads and managers are scoped on the server: lead-level detail outside their scope is removed, while the numbers stay for the leaderboard. The role dashboards, the Intervention view and the Unified preview are shared internally; tickets and destination changes write only to our own store, never the company database.
-
-**Key rules.**
-- Pace is measured in working days (Monday to Saturday, minus company holidays). Required run rate = what is still needed ÷ working days left.
-- Funnel rates compare leads at the same age.
-- Capacity comes from task slots, not replies: a seller's "good day" is their own P75 of tasks completed a day over the last four weeks; today's plate is tasks done plus tasks still due, overdue included; free slots ÷ the tasks a new lead brings in its first two days = leads they can take.
-- Booking chance: a snapshot of every open lead every few days, from allocation until it books or is lost. The label is "booked within thirty days of the snapshot". Features are only what was known that day: stage and stage moves, lead source fields, dial attempts and real conversations, WhatsApp in and out, itinerary PDFs sent, and the seller's record the month before. A logistic regression is trained on earlier snapshots and tested on later ones it never saw, then checked for calibration by tenth and stage by stage.
-- Message categories use keyword rules on the customer's last six messages. Dropping out and service problems win anywhere in that window; otherwise the latest price or payment point decides. Unmatched real text is "not sorted", never "nothing pending".
-- IST everywhere.
+- **Same engines as the dashboards**: the CRM's stage and task logs, the itinerary builder, Ozonetel and Callyzer call logs, DoubleTick, the monthly roster and targets, and the canonical bookings table.
+- **Live where it matters**: the BU1 view runs live through today. A quarter-hourly cron saves the business head's period windows and the last ten days into our own store, so pages open in seconds.
+- **Baked and checked**: the role dashboards and the Unified preview are baked from each unit's own engine, then a script opens every page, pop-up and filter combination looking for blank or broken cells.
+- **Scoped on the server**: lead-level detail outside a person's scope is removed before it leaves the server, while the numbers stay for the leaderboard. Tickets and destination changes write only to our own store, never the company database.
+- **Pace in working days**: Monday to Saturday minus company holidays; required run rate is what is still needed divided by working days left. Funnel rates compare leads at the same age.
+- **Capacity from tasks**: a seller's good day is their own P75 of tasks completed over four weeks; free slots divided by the tasks a new lead brings in its first two days gives the leads they can take.
 
 ## Hard parts
 
-**Two honest bases on one page.** The first BU1 view summed the roster's sellers, while the Leadership view counted every booking in the destination, so a manager saw two different "booked" numbers for one country. Both were right. I put country totals on the Leadership basis, kept team rows on the roster, and added a line showing the bookings made outside these teams. When a "booked today" cell later disagreed with the day-by-day table, I traced it to one deal before changing anything: a CRM confirmation that was never sold in the itinerary builder. The fix went into the counting rule for every dashboard, not the page.
+**Two honest bases on one page.** The first BU1 view summed the roster's sellers, while the Leadership view counted every booking in the destination, so a manager saw two "booked" numbers for one country. Both were right. I put country totals on the Leadership basis, kept team rows on the roster, and added a line for bookings made outside these teams. When a "booked today" cell later disagreed with the day-by-day table, I traced it to one deal first: a CRM confirmation never sold in the itinerary builder. The fix went into the counting rule for every dashboard.
 
-**Three business units, three vocabularies.** Building the unified preview, I listed every metric that had more than one name and every name that had more than one definition: conversion on six bases, three tag scales, talk time as connected calls on one screen and total call time on another, a customisation SLA of three days in one place and five in another. Some of these are management decisions, not code, so I kept them as a written list of open decisions for the CBO rather than quietly picking one.
+**Three business units, three vocabularies.** For the unified view I listed every metric with more than one name and every name with more than one definition: conversion on six bases, three tag scales, talk time measured two ways, two different customisation SLAs. Some of these are management decisions, not code, so I wrote them up for the CBO rather than quietly picking one.
 
-**Colour that reacts to chance.** The first preview coloured any cell that moved past a small fixed threshold. A seller with only a few bookings a month swings further than that by chance alone, so most colour was noise. After a research review of CRM vendors, dashboard design and field experiments on sales rankings, the preview now colours a count only when the change is bigger than chance (about two standard errors), tests shares against their own bases, greys out small bases, and colours target achievement by working-day pace. Below-pace tags read as a path ("needs this much in these days") and are visible only to the seller and the team lead upward.
+**Colour that reacts to chance.** The first preview coloured any cell that moved past a small fixed threshold. A seller with a few bookings a month swings further than that by chance alone, so most of the colour was noise. After a research review of CRM vendors, dashboard design and field experiments on sales rankings, a count is now coloured only when the change is bigger than chance (about two standard errors), small bases are greyed out, and target achievement is coloured by working-day pace.
 
-**Capacity people can check.** "Who has time" started as pending replies. I moved it to task load, because tasks are what fill a seller's day and the CRM records every one. The first review asked why so many free slots meant so few extra leads, so each number now opens a clock of the seller's day (done, still due, free, over) with the sum written out.
-
-**A model that does not oversell itself.** I only used features known on the snapshot day, tested on later weeks, and checked calibration as well as ranking. Then I tested each ticket reason against bookings among leads of similar booking chance. Customers left waiting showed no booking difference, so those tickets are framed as a service rule, not a sales lever. A likely booker gone quiet did go with fewer bookings, so that ticket says it is worth a call. The message categories did not agree with a hand read closely enough to report as counts, so the page calls them pointers to the chat.
-
-**Names that do not join.** The CRM spells sellers differently from the roster ("first name only", a doubled surname, a missing middle name, two people with the same name). An exact join created a wave of false "seller not on the roster" tickets. A resolver now tries exact, same words, roster name as prefix, first and last word, then a unique first name within the destination, and splits namesakes by their CRM user ID.
+**A model that does not oversell itself.** I used only features known on the snapshot day, trained on earlier weeks, tested on later ones it never saw, and checked calibration as well as ranking. Then I tested each ticket reason against bookings among leads of similar booking chance. Customers left waiting showed no booking difference, so those tickets are framed as a service rule, not a sales lever. A likely booker gone quiet did go with fewer bookings, so that ticket says the call is worth making. I checked the message categories against a hand read and present them as pointers to the chat rather than counts.
 
 ## How it evolved
 
-- **October 2026**: my design for a BU1 command screen put on live data inside the BU1 dashboard, with Business head, Manager, Team lead and Seller views. Within days: lead plan targets, the unit's own thresholds and tiers, Update data, Monday-to-Sunday weeks. I took the business head view out so the page opened on Manager, and renamed it "BU1 view". Then it went live through today with Leadership-basis country totals, a leaderboard, the seller incentive engine, and access for BU1 sellers, team leads and managers, each scoped to themselves.
-- **November 2026**: the business head tab returned as an experimental "Head View" with per-metric deep dives and Gemini-suggested actions. A month-on-month seller performance tab for the business head. The Team lead and Manager tabs were replaced by the business head's own "Sales view" design, with every drill as a pop-up, then reworked over several rounds of their feedback (booked-today colours, last ten days, destination funnel pop-up).
-- **November 2026**: the CBO asked for one view instead of several sign-ins. A data-point sheet for the CBO, then a first mock-up that was set aside because it redrew a page that already worked. Two new sections went onto the Leadership page instead.
-- **November 2026**: the Unified Sales view mock-up across all three units, after leadership's point that the units were running like separate companies. Four rounds in a week: real numbers, a desktop-only dense layout, the worklist first, the Leadership filter bar, a static preview site.
-- **December 2026**: a research review of the Unified Sales view (a list of changes in three waves, each graded by the kind of evidence behind it), and the first wave built into the preview.
-- **December 2026**: the Team lead, Seller and Manager dashboards for a business review, reconciling the BU1 view (breaches) and the [BU2 productivity view](productivity-view.md) into one question-led page per role. Five review rounds in two days cut it from advice to the issues themselves, top five first, then it went out to the team leads and managers for the business review.
-- **December 2026**: the Intervention view, built after a virtual time-and-motion study of the sales team, so managers stop reading every chat to find where to step in.
+- **October 2026**: my design for a BU1 command screen put on live data inside the BU1 dashboard, then live through today with Leadership-basis country totals, a leaderboard, the seller incentive engine and scoped access for BU1 sellers, team leads and managers.
+- **November 2026**: per-metric deep dives and Gemini-suggested actions for the business head; the Team lead and Manager tabs rebuilt on the business head's own "Sales view" design over several rounds of their feedback.
+- **November 2026**: the Unified Sales view across all three units, after leadership's point about three separate companies; four rounds in a week took it to a static preview site.
+- **December 2026**: a research review of the Unified view, changes in three waves graded by their evidence, and the first wave built.
+- **December 2026**: the Team lead, Seller and Manager dashboards for a business review, reconciling the BU1 view's breaches and the BU2 view's productivity. Five review rounds in two days cut them from advice to the issues themselves, top five first.
+- **December 2026**: the Intervention view, built after a virtual time-and-motion study, so managers stop reading every chat to find where to step in.
 
 ## My role
 

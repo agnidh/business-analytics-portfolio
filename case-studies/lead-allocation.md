@@ -9,55 +9,38 @@ A day-by-day view of where every new lead went (created, cleared for sale, hande
 
 ## The problem
 
-Leads arrive all day, mostly from Instagram and Facebook ads. An automatic allocator, built and run by the tech team, hands them to sellers in batches through the working day. Before a lead reaches anyone it has to pass two gates. It must be serviceable (a destination, a valid number of adults), and a qualifying voice bot must not have disqualified it. Each seller has a daily lead count, and a seller marked inactive gets nothing.
+Leads arrive all day, mostly from Instagram and Facebook ads, and an allocator run by the tech team hands them to sellers in batches. A lead must first be serviceable (a destination, a valid number of adults) and not disqualified by a qualifying voice bot. Each seller has a daily lead count; an inactive seller gets nothing.
 
-So when a business head said "my team didn't get enough leads yesterday", there were at least four possible answers. Marketing didn't deliver. The bot held leads back. Sellers were switched off. Or leads were sitting unallocated in a buffer. Nobody could tell which, quickly.
+So when a business head said "my team didn't get enough leads yesterday", there were at least four possible answers: marketing didn't deliver, the bot held leads back, sellers were switched off, or leads sat unallocated in a buffer. Nobody could tell which, quickly: the allocator's screen showed a live buffer and nothing about yesterday. Metabase and Looker Studio counted by creation date, which never matched sellers' queues, because a lead is often allocated a day or two later. And nothing set the monthly plan's "Asked" number per destination against what was deliverable and delivered.
 
-The existing tools didn't help. The CRM shows one lead at a time. The allocator's own screen showed a live buffer count and nothing about yesterday. Metabase and Looker Studio counted leads by creation date, but a lead is often allocated a day or two after it is created, so their numbers never matched what sellers saw in their queues. And the monthly plan sets how many leads each destination should receive per working day (the "Asked" number), but nothing set Asked against what was actually deliverable and delivered.
+## The design idea: count by the day a lead was allocated
+
+Every number follows the leads allocated on the chosen days, which is what sellers see in their queues. The plan's Asked is set against allocatable leads, never leads generated or seller capacity. Side by side, those numbers place each shortfall where it belongs: marketing, the bot, switched-off sellers, or a buffer still waiting.
 
 ## What it does
 
-### Choose the window
-
-- **Allocation-day filter**: pick single days from a calendar (each becomes a removable chip) or a from-to range. "All days" returns to the current month. Every number on the page follows the leads allocated on those days.
-- **Destination toggle**: Overall or one destination at a time.
-- **Update data**: rebuilds everything from the database on demand. The page paints its last baked snapshot instantly, then pulls live data on its own when it opens.
-- **History**: earlier months are merged in from frozen monthly bakes, so the funnel and the charts can reach back. Cards that depend on that month's seller roster grey out for earlier windows, with a note saying why.
-
 ### Read the funnel
 
-- **Allocation funnel**: leads created on those days, then allocatable (serviceable and past the bot) against filtered out, then still being qualified by the bot, then allocated. The allocated box splits roster sellers from everyone else and carries chips for allocation lag (same day, one day, two days, older) and for destination mix. After that: the buffer still waiting from those days, then still in the funnel, booked already and marked lost, and finally lost with the reason "Not a couple lead".
-- **Why leads were filtered**: the filtered box lists every not-serviceable reason with its count, plus bot disqualifications, so invalid leads are visible rather than silently missing.
+- **Allocation funnel**: created, allocatable against filtered out, still with the bot, allocated, then the buffer, still in the funnel, booked and lost. The allocated box splits roster sellers from everyone else, with chips for allocation lag and destination mix.
+- **Why leads were filtered**: every not-serviceable reason and bot disqualification, counted, so invalid leads are visible rather than missing.
+- **Any window**: single days or a range, Overall or one destination, earlier months merged from frozen monthly bakes.
 
 ### Understand the allocated leads
 
-Every card below has a Graph / Table switch and its own CSV export. A grey "convert" line shows the share of each bucket that has booked so far. Clicking a bar or a row opens its destination split.
-
-- **Allocation lag**: how long after creation each lead was allocated.
-- **Departure date**: how far from allocation the couple plans to travel, from "within a month" to "four months or more", plus leads with no date captured.
-- **Lead score at allocation**: the score the lead had when it was allocated, not its score today. Admins only; managers see "Not enabled".
-- **Lost reasons**: share of lost leads by reason, with "Not a couple lead" highlighted.
-- **Pax mix at allocation**: couples, couples with children, larger groups, odd numbers and solo travellers, as the system knew them at the moment of allocation. The children, odd and solo buckets open a **"why was this allocated?" pop-up** that sorts each such lead into a category: allowed by rule, trusted source (inbound call, referral), customer changed the value after the form, a gate miss on the original form, or Maldives (exempt by design). Each lead is listed by name so a manager can check it in the CRM.
-- **Connect attempt tracking**: which call attempt the lead was on when the seller moved it to itinerary creation. A callback counts as its own attempt.
-- **When do serviceable leads arrive?**: demand by the hour leads were created, switchable between hourly, three-hour windows and overlapping shifts. The shift view marks the overnight window that no shift covers.
+- **Lag, departure date, lead score and lost reasons**, each with the share of the bucket booked so far. Lead score is the score at allocation, for admins only.
+- **Pax mix with a "why was this allocated?" pop-up**: children, odd-number and solo leads sorted into allowed by rule, trusted source, value changed after the form, a gate miss, or Maldives (exempt by design), each named so a manager can check it in the CRM.
+- **Connect attempts and arrival hours**: the call attempt on which a lead moved to itinerary creation, and demand by hour against shift cover.
 
 ### Check supply against the plan
 
-- **Daily trend**: one row per creation day with Asked (the lead plan), Allocatable, Capacity (the sum of daily lead counts of sellers marked active that evening, read from the history kept by [Seller Config](seller-config.md)), Allocated, Buffer, and "Of allocated: spillover" (leads created in an earlier month). Asked and Capacity are zero on Sundays.
-- **Detailed report**: one button builds a multi-tab Excel workbook in the browser. There is a day-wise tab per destination, an overall day-wise tab, an overall by-destination tab, a non-roster allocations tab, a live allocatable snapshot, and a notes tab that defines every column. It follows the selected window.
-- **Allocatable leads, live**: the allocator's own count of leads waiting right now (not with a seller, serviceable, not disqualified, not held by the voice bot, last enquiry within three weeks), by destination. It matches the buffer chips managers see in the allocator's screen and ignores the day filter.
+- **Daily trend**: Asked, Allocatable, Capacity (active sellers' daily counts, from [Seller Config](seller-config.md)'s history), Allocated, Buffer and spillover from earlier months, one row per day.
+- **Allocatable leads, live**: the allocator's own count of leads waiting now, by destination, matching its screen.
+- **Detailed report**: a multi-tab Excel workbook for the selected window, every column defined.
 
 ### Find the person
 
-- **Seller table**: every roster seller with destination, team lead, manager and tenure band; leads allocated, pax mix, still in funnel, lost, "not a couple" and booked. Search by seller, team lead or manager, sort any column, export the filtered view as CSV.
-- **Non-roster assignees**: leads that went to managers, team leads or people who have left, with its own CSV.
-
-### Behind the scenes
-
-- **Definitions & methodology**: a collapsed section at the foot of the page that explains each rule in plain words.
-- **Admin diagnostics** (read-only): a check of table rows against distinct leads, and a route that rebuilds a past window's cells for history re-bakes.
-- **Feed for [Ask Dory](ask-dory.md)**: the same data, read-only, for the leadership question-answering assistant, so "what did Maldives ask for and get this week?" returns the dashboard's numbers, including spillover from last month.
-- **Cross-links**: a top bar links to the sales dashboards, the review tools, the funnel report and Seller Config, showing only what each viewer can open.
+- **Seller table**: every roster seller with team lead, manager and tenure, and their allocated, in-funnel, lost and booked counts, searchable and exportable. Leads that went to managers, team leads or leavers sit in their own table.
+- **Feed for [Ask Dory](ask-dory.md)**: the same data, read-only, for the leadership question-answering assistant, so "what did Maldives ask for and get?" returns the dashboard's numbers.
 
 
 ### In pictures
@@ -77,33 +60,27 @@ Every card below has a Graph / Table switch and its own CSV export. A grey "conv
 
 ## How it works
 
-- **Data.** The Postgres mirror of the CRM (lead master, stage log, task log, lead score events), the allocator's live "allocatable leads" endpoint, Seller Config's history for daily capacity, and the monthly roster for team structure. The lead plan comes from the month's plan Google Sheet, stored as a small file per month.
-- **Refresh.** Live rebuild when the page opens and on Update data. A scheduled job rebuilds the fallback snapshot every morning and redeploys it.
-- **Access.** The same sign-in as the sales dashboards. Admins (business-head level and up) see everything. A named list of managers can open it without the lead-score card.
-- **Definitions in plain words.**
-  - *Serviceable* is the CRM's own flag: a destination, valid adults, an even number of adults (Maldives exempt), and since late August 2026 children accepted in every destination. The flag freezes once a lead is allocated and is never re-scored, so each past day keeps the rule that applied that day.
-  - *Allocatable (deliverable)* = serviceable, minus bot-disqualified, minus leads the bot is still qualifying.
-  - *Booked* = the lead has reached any operations stage. *Lost* = its latest stage is Lost, or the CRM flags it lost.
-  - The daily ask is set against allocatable leads, never against leads generated, and never against Seller Config capacity.
-  - One row per lead, always. All times IST.
+- **Data**: the Postgres mirror of the CRM (leads, stage and task logs, lead score events), the allocator's live endpoint, Seller Config's history, the monthly roster and the month's lead plan.
+- **Refresh**: a live rebuild on open and on Update data; a morning job redeploys the fallback snapshot.
+- **Access**: the sales dashboards' sign-in; business-head level and up see everything, named managers all but the lead-score card.
+- **Serviceable** is the CRM's own flag. It freezes once a lead is allocated, so each past day keeps the rule that applied that day.
+- **Allocatable** is serviceable, minus bot-disqualified, minus leads the bot is still qualifying. **Booked** means the lead reached any operations stage. One row per lead, all times IST.
 
 ## Hard parts
 
-- **A buffer the dashboard could not compute.** The allocator decides what is "allocatable" partly from voice-bot tables our read-only login cannot see. My first version rebuilt the rule in SQL and overstated the pool badly, so I put the affected card behind a visible "approximations" notice rather than show a confident wrong number. Then I found the allocator's own endpoint and read the count from it. The box now matches the allocator's screen exactly, and if the endpoint is down the box says so instead of guessing.
-- **The source table was being reloaded under us.** The CRM sync wipes and reloads the lead table rather than updating it. A bake that ran during a reload saw old and new copies of the same leads, and one month's numbers came out far too high. I first blamed repeat enquiries; a row-level check proved me wrong, and I said so in the notes. The fix was one row per lead on this dashboard and then on every other dashboard that read the table, plus an admin check that reports how many duplicates were dropped. I asked the tech team to make the reload atomic.
-- **Rules change; history must not.** When the allocator started accepting children in every destination, the counts needed no change (the flag is historic), but the explanation layer still called those leads exceptions. I found the exact switch-over date in the data and gated the explanations on it. Days before it keep the old categories.
-- **Two sellers with the same name.** The CRM writes owner names, and two sellers shared one. Name matching couldn't pick, so both sellers' leads fell into "non-roster". I pinned namesakes by CRM owner ID, in both ID systems the CRM has used, resolved against that month's roster.
-- **Capacity history from two logs.** Daily capacity comes from the allocator's settings log. When that log paused in mid-November, capacity froze while sellers kept being switched on and off. Seller Config had been writing its own full snapshots all along. The dashboard now takes the newer of the two for each day.
-- **The plan lived in the page.** The monthly lead plan was a constant inside the page's JavaScript, so Ask Dory couldn't read it and once answered with capacity instead of the ask. I moved the plan into a data file served with the payload, added spillover from earlier months, and made the monthly step "copy the plan sheet's column into the file".
+- **A buffer the dashboard could not compute.** The allocator decides what is allocatable partly from voice-bot tables our read-only login cannot see. My first version rebuilt the rule in SQL and overstated the pool badly, so I put the card behind a visible "approximations" notice rather than show a confident wrong number. Then I found the allocator's own endpoint and read the count from it. The box now matches the allocator's screen exactly, and says so when the endpoint is down.
+- **A source table reloaded under us.** The CRM sync wipes and reloads the lead table. A bake during a reload saw old and new copies of the same leads, and one month came out far too high. I first blamed repeat enquiries; a row-level check proved me wrong, and I said so in the notes. The fix was one row per lead here and on every dashboard that read the table, plus an admin check that reports duplicates dropped, and I asked the tech team to make the reload atomic.
+- **Rules change; history must not.** When the allocator started accepting children in every destination, the counts needed no change, because the flag is historic, but the explanations still called those leads exceptions. I found the switch-over date in the data and gated the explanations on it.
+- **Capacity history from two logs.** Daily capacity came from the allocator's settings log. When that log paused in mid-November, capacity froze while sellers kept being switched on and off. Seller Config had been writing full snapshots all along, so each day now takes the newer of the two.
 
 ## How it evolved
 
-- **July 2026**: first version: an allocation-day funnel with lag, pax, score, lost reasons and a seller table for the July roster, behind the sales sign-in.
-- **August 2026**: buffer read live from the allocator, matching its screen; the "approximations" notice removed; August Asked targets added; the detailed Excel export re-enabled with corrected column names; bot stages ("being qualified" against "allocatable") split out.
-- **September 2026**: the children rule time-gated in the explanations; daily capacity read from Seller Config; links to Seller Config and the review tools.
-- **October 2026**: Japan added; the long-haul business head and named managers given access without the lead-score card; namesake pins; one row per lead; lead score taken at allocation. A conversion-definition change meant for another page landed here by mistake and was reverted within hours. Sign-in accounts moved to our own store.
-- **November 2026**: capacity from the newer of two logs; mid-month joiners added to the roster as they came on the floor.
-- **December 2026**: the lead plan moved into a data file read from the plan sheet; a spillover column in the daily trend, its CSV and the Excel report; a read-only feed for Ask Dory.
+- **July 2026**: an allocation-day funnel with lag, pax, score, lost reasons and a seller table, behind the sales sign-in.
+- **August 2026**: the buffer read live from the allocator; Asked targets; the Excel export; bot stages split out.
+- **September 2026**: the children rule time-gated in the explanations; daily capacity from Seller Config.
+- **October 2026**: Japan added; access for named managers; namesakes pinned by CRM owner ID; one row per lead; lead score at allocation.
+- **November 2026**: capacity from the newer of two logs; mid-month joiners added as they came on the floor.
+- **December 2026**: the lead plan moved from the page's code into a data file, after Ask Dory once answered with capacity instead of the ask; a spillover column; the Ask Dory feed.
 
 ## My role
 

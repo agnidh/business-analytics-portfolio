@@ -1,13 +1,6 @@
 # Supply CRM: web and phone app
 
-A full CRM, on the web and as an installable phone app, that lets a business head in India run a hotel-contracting manager working on the ground in Vietnam: one pipeline, one task list, one record of every visit, offer and follow-up, with our own sales and guest-feedback data on every hotel.
-
-**At a glance**
-
-- **A real app, not a dashboard**: sign-in, roles, a pipeline you drag hotels through, tasks with due dates, a log of every call and visit, soft deletes and a change history on every record.
-- **Built for a team in another country**: the contracting manager works from the phone in Vietnam; the business head sees the same pipeline from India, can switch to "see the CRM as" that person, and knows who has gone quiet and what is overdue.
-- **Inspections from the phone**: a step-by-step site visit with photos and room videos uploaded straight to private storage.
-- **Our data inside the CRM**: how much we sell each hotel, what we pay a night, what guests complain about, the catalogue's status and a scorecard, refreshed every night from the Supply dashboard.
+A full CRM, on the web and as an installable phone app, that lets a business head in India run a hotel-contracting manager on the ground in Vietnam: one pipeline, one task list, one record of every visit, offer and follow-up, with our own sales and guest-feedback data on every hotel. I wrote the spec and built it.
 
 `Status: Live since November 2026 (phone app since December 2026)` · `Users: contracting manager, business head, CBO` · `Stack: Neon Postgres, Python on Vercel, vanilla JS installable web app, Vercel Blob, Trailix API`
 
@@ -16,70 +9,56 @@ A full CRM, on the web and as an installable phone app, that lets a business hea
 
 ## The problem
 
-Vietnam is a core destination for us, and the business wanted more of its hotels on contract: better rates, rooms held for us, extras for honeymooners. One contracting manager works on the ground in Vietnam. The BU2 business head (BU2 is our Bali and Vietnam business unit) manages that role.
+Vietnam is a core destination for us, and the business wanted more of its hotels on contract: better rates, rooms held for us, extras for honeymooners. One contracting manager works on the ground in Vietnam. The business head for Bali and Vietnam manages that role from India.
 
-Contracting is a long funnel. Find a hotel, reach the right person, visit, get a proposal, negotiate, sign, go live, and later renew. The business head needed to see where every hotel stood, what had been offered and who had gone quiet, both from the contracting manager's side and from their own. The contracting manager needed one place that showed how much we sell a hotel, what we pay for it and what guests complain about.
+Contracting is a long funnel, from first contact through a visit and a negotiation to a signed contract and its renewal. The business head needed to see where every hotel stood, what had been offered and who had gone quiet. The contracting manager needed one place that showed how much we sell a hotel, what we pay for it and what guests complain about. Our sales CRM is built for customer leads, not hotel suppliers, and a spreadsheet does not do tasks, stage history or reminders.
 
-Our sales CRM is built for customer leads, not hotel suppliers. A spreadsheet does not do tasks, stage history or reminders. I wrote a short spec of what a hotel-contracting funnel needs and built the CRM from it.
+## The design idea: manage at a distance through the record
+
+A business head in India cannot stand beside someone visiting hotels in Vietnam. The record has to do that job, so the CRM makes it complete by design. Every stage move is dated. A hotel cannot be dropped without a reason. A hotel in talks with no next step is flagged everywhere until someone sets one. A site visit is a structured inspection with photos and room videos, not a line of notes. Then the CRM puts our own numbers on every hotel, so a negotiation starts from what we actually book, what we pay and what guests say.
 
 ## What it does
 
 ### Run the pipeline
 
-- **Stages**: Identified → Contacted → In discussion → Site visit done → Proposal received → Negotiating → Agreement signed → Live, plus Dropped. Every move is dated, so time in stage and outreach-to-signature are measured, not remembered.
-- **A reason for every drop**: dropping a hotel needs a reason from a fixed list (rates not competitive, no allocation offered, hotel not interested, payment or cancellation terms, quality below our standard, blacklisted by Supply, location doesn't suit our trips, low demand from our guests, chose another hotel, or other with a note). The server refuses a drop without one, so "why hotels drop" is real data.
-- **Board and list**: a board with one column per stage, and a sortable list. Cards show city, star grade, SIC or private, priority, days in stage, next action, last touch, rate against the public price, contract end, status chips, the scorecard badge and whether the hotel has been inspected. The list exports to CSV.
-- **Filters**: city, star grade and owner up front; priority, category and stage under "More filters"; SIC or private; and one "Needs attention" chip that gathers overdue follow-ups, hotels in talks with no next action, hotels gone quiet, and contracts about to end.
-- **Change log and soft deletes**: every write is recorded with who and when, nothing is ever hard-deleted, and each hotel has a History tab.
+- **Identified to Live, plus Dropped**: every move is dated, so time in stage and outreach-to-signature are measured, not remembered.
+- **A reason for every drop**, from a fixed list. The server refuses a drop without one, so "why hotels drop" is real data.
+- **Board and list**: each card shows the next action, days in stage, our rate against the public price, contract end and whether the hotel has been inspected.
+- **Needs attention**: one filter that gathers overdue follow-ups, hotels in talks with no next action, hotels gone quiet and contracts about to end.
+- **Nothing lost**: every write recorded with who and when, and soft deletes only.
 
-### On the phone
+### Work from the phone
 
-The same link on a phone opens a layout made for working on the move, and it installs to the home screen as its own app.
-
-- **Bottom bar**: Today, Pipeline, a pink Log button, Tasks, More.
-- **Pipeline**: stage tabs with counts; swipe between stages; each card has a one-tap "Move to" the next stage, and a stage sheet for anything else (Dropped asks for the reason). Mine, Needs attention or Everyone's; city; SIC or private; search.
-- **Hotel page**: the stage chevrons from the laptop (tap to move; moving back asks first), call or WhatsApp the main contact, log, next action, rooms and cost, guest feedback, and a link to the full record.
-- **Log in two taps**: pick a hotel (overdue and due-today ones first), tap one of six activity types, type what happened, optionally move the stage and tick the follow-up done, and pick the next follow-up: tomorrow, in three days or next week.
-- **Installs to the home screen**: as "Supply CRM", from the same link and sign-in. An Install button opens the browser's own install dialog, or shows the steps for that browser when it offers none.
+- **Its own app**: the same link and sign-in install to the home screen as "Supply CRM", with a layout built for working on the move.
+- **The pipeline first**: stage tabs to swipe through, a one-tap move to the next stage on every card, and a reason asked for on a drop.
+- **Log in two taps**: pick a hotel (overdue ones first), pick the activity, say what happened and set the next follow-up. One save can also move the stage.
 
 ### Do the day's work
 
-- **Today page**: per person: overdue follow-ups, follow-ups due today, hotels needing attention with the reason, renewals due, the latest activity, and a pipeline card with a count per stage.
-- **Log an activity**: call, email, meeting, site visit, WhatsApp or note. One save can move the stage, close the current next action and set the next one.
-- **No hotel in talks without a next step**: the next action is the hotel's earliest open task. A hotel in talks with none is flagged everywhere until someone sets one.
-- **Tasks page**: mine or everyone's. Anyone can create and assign a task, with or without a hotel: follow-up, action point (something the hotel must fix) or internal.
+- **Today**: for each person, overdue and due follow-ups, hotels needing attention with the reason, renewals due and a count per stage.
+- **A next step on every hotel in talks**: the next action is the hotel's earliest open task.
+- **Tasks anyone can assign**: follow-ups, action points the hotel must fix, internal work.
 
 ### Know the hotel before the call
 
-- **Hotel card**: status chips from Trailix, our hotel catalogue (in the catalogue, Collection, Handpicked, Contracted, Blacklisted, with the Supply dashboard's blacklist flag folded in); SIC or private; area. A five-check "DB scorecard", each against a fixed bar: not blacklisted, star grade, guest review score on a public booking site, number of reviews (a soft check), and the smallest room's size from the last inspection, else the catalogue. Performance: bookings in the last six months and this year, % negative from guest ratings, what we paid a night, the B2B feed rate (the supplier's cost per night on our quotes, with its cheapest and dearest month), and the top complaints. The last inspection's verdict and one-line summary sit on top.
-- **Details and contacts**: destination, city and area, star grade, rooms, chain or independent, our category, SIC or private (with whether it came from the hotel master or was set by hand), website and catalogue id. Contacts at the hotel with role, phone, email and who owns the relationship on our side; call or WhatsApp in one tap.
-- **Rooms and cost**: every room we sell there (the catalogue room, or the name as sold with "also sold as"), room nights, share, cost per night in US dollars, and guest complaints by room with what guests said. "+ Action point" turns a room's complaints into a pre-filled task for the hotel. Windows: six months, twelve months, overall. A "sold by month" table shows bookings and stays.
-- **Quality and NPS**: month by month, guests who rated, "Not for me" and % negative; what guests wrote, word for word, with the room they stayed in; audits with date, auditor, score, issues and photos; open action points.
-- **Commercial terms**: rates by room category, season and meal plan, with validity dates; our net rate against the public OTA rate for the same room, giving a rate advantage. Contracts with type (direct allocation, pre-buy, multi-quarter, static rates), status (draft, sent, signed, expired, terminated), rooms committed, release days, inclusions won (room upgrade, late check-out, honeymoon set-up and the like), payment and cancellation terms, and the signed file or a link.
-- **Renewals and inventory**: contract expiry alerts with a lead time the heads set; pre-bought room nights bought, used and left, and the money at risk, per currency.
+- **Status and scorecard**: the hotel's category and blacklist status from Trailix, our hotel catalogue, and a five-check scorecard (blacklist, star grade, review score, review count, smallest room size).
+- **Our performance with it**: bookings, % negative from guest ratings, what we paid a night, the supplier's feed rate on our quotes, and what guests wrote, word for word.
+- **Rooms and cost**: every room we sell there, with room nights, cost per night and complaints by room. One click turns a room's complaints into a task for the hotel.
+- **Commercial terms**: rates by room, season and meal plan; our net rate against the public OTA rate; contracts with rooms committed, inclusions won, payment and cancellation terms and the signed file.
+- **Renewals and inventory**: expiry alerts, and pre-bought room nights used and left with the money at risk.
 
 ### Inspect the hotel on site
 
-- **Step by step**: Visit; Hotel and building; Rooms; Breakfast; Location and SIC; Commercials heard; Verdict; Other photos; Review and submit. On a laptop the steps sit on the left. On the phone it is one full-screen step at a time, with the camera for photos and room videos.
-- **Pre-filled where we already know**: rooms come from the last inspection, else from the catalogue's room list (the view is read from the room's name, which proved the more dependable source). The supplier's feed rate and what we paid are filled in under Commercials.
-- **Rules checked by the server**: required fields, exactly one base room, a row for every room type, at least one room video, the bed type stated on the base room. The contracting filters and the scorecard only warn, but recommending a hotel that fails one needs "conditions before we sign". A second-opinion field records who else saw it.
-- **Submit makes the next step**: the inspection locks (a later visit is a new record), a site-visit activity is logged, and the hotel moves to Site visit done if it was earlier. The verdict's action creates a task: add to or remove from the collection; blacklist (a task for the business head, because Supply changes Trailix, not the CRM); or request a contract through a DMC or directly (a task for the hotel's owner with the room category and target price, due in a few days).
-- **Tied to the stage**: inspections appear from Site visit done onward, and moving a hotel into that stage opens one.
+- **Step by step on the phone**, one full-screen step at a time, with the camera for photos and room videos.
+- **Pre-filled where we already know**: rooms from the last inspection or the catalogue, plus the supplier's feed rate and what we paid.
+- **Rules checked by the server**: required fields, one base room, a row for every room type, at least one room video. Recommending a hotel that fails a contracting filter needs conditions before we sign.
+- **Submit makes the next step**: the inspection locks, the visit is logged, the hotel moves to Site visit done, and the verdict creates the task: change the collection, blacklist, or request a contract.
 
-### See the supply side
+### Manage the team and the supply side
 
-- **Supply page**: every Vietnam hotel we sell, not only the ones in the pipeline, from the Supply dashboard's feeds. Sold by booking date or stayed by check-in; three, six or twelve months or overall; city, search and "in the CRM only". Five category cards (Gold, Handpicked, Collection, Not in collection, Blacklisted) count every stay and rating under the category the hotel had on that date. The table shows bookings, stays, room nights, cost a night, ratings and % negative, the category now and "was X until" a date. Click a hotel for its room types; hotels already in the CRM link straight in.
-
-### Manage the pipeline
-
-- **Dashboard**: tiles for hotels in talks, signed, time from outreach to signature, onboarding time, rate advantage and overdue follow-ups; the funnel with conversion from the previous stage, hotels here now with median days, and hotels stuck too long; why hotels drop; each person's pipeline; a coverage grid of signed and live hotels by city and star grade against targets the heads set by clicking a cell; the funnel by city. Every tile can be split SIC or private.
-- **Renewals page**: signed contracts, renewals due, contracts that ended without renewal, pre-buy left, money at risk, and the contracts ending soon.
-- **Team and settings**: heads add, edit or switch off people, set how many days count as "quiet" or "stuck" and when renewals alert, and pull fresh Supply numbers on demand.
-
-### Who sees what
-
-- **Sign-in**: the same email and password as our sales dashboards. A separate access list decides who can open the CRM. The contracting manager has a CRM-only sign-in that every other dashboard rejects.
-- **See the CRM as**: the business head, the CBO and the admin can view as everyone or as one person: that person's Today page, tasks and hotels. Edits still save under their own name.
+- **Dashboard**: time to signature, rate advantage, the funnel with hotels stuck too long, why hotels drop, each person's pipeline, and signed hotels by city and star grade against targets the heads set.
+- **Supply page**: every Vietnam hotel we sell, in the pipeline or not, with bookings, stays, cost and ratings counted under the category the hotel had on that date.
+- **See the CRM as**: the business head, the CBO and the admin can view as one person (their Today page, tasks and hotels), while their edits save under their own name.
 
 
 ### In pictures
@@ -131,30 +110,27 @@ The same link on a phone opens a layout made for working on the move, and it ins
 
 ## How it works
 
-**Store.** Our own Neon Postgres, because the company database is read-only for analytics. Soft deletes and a change table on every write. Files go to private Vercel Blob storage and are served only after a sign-in check.
-
-**Nightly pulls.** Per hotel: bookings, room nights, guest ratings and % negative from the hotel scorecard on the [Supply dashboard](supply-dashboard.md); rooms and cost from its hotel lines; category histories from the [Hotels view](hotels-view.md); guest comments from the deal-level feedback feed; SIC or private from the itinerary builder's hotel master (a tag set by hand is never overwritten). A second nightly job reads catalogue facts from Trailix and supplier feed rates from our quotes. A failed pull keeps the last good copy. At launch and after each change, I checked the CRM's numbers against the Supply page's own functions on the same live data, hotel by hotel and window by window, and they were equal; room totals add up to the scorecard.
-
-**Matching.** A CRM hotel matches the booking data by its normalised name plus the shared alias map, never by catalogue id alone.
-
-**Starting list.** The pipeline began with the Vietnam hotels on our preferred lists plus every hotel with steady bookings in the last six months. Contracted hotels started as Live, blacklisted ones as Dropped with "Blacklisted by Supply", the rest as Identified.
-
-**Gaps.** The hosted app is not yet connected to Trailix, so catalogue facts stay as of early December 2026 until that connection is added. Reminders by email or WhatsApp are not built; overdue follow-ups show in the app. An AI read-out of each hotel was the lowest priority and is not built.
+- **Own store.** Neon Postgres, because the company database is read-only for analytics. Room videos run far past Vercel's request limits, so the browser uploads them straight to private Blob storage with a short-lived signed token, and files are served only after a sign-in check.
+- **Nightly pulls.** Bookings, room nights, ratings, rooms and cost from the [Supply dashboard](supply-dashboard.md); category histories from the [Hotels view](hotels-view.md); guest comments from the deal-level feedback feed; Trailix facts and supplier feed rates from a second job. A failed pull keeps the last good copy.
+- **Checked equal.** At launch and after each change I compared the CRM's numbers with the Supply page's own functions on the same live data, hotel by hotel and window by window. They were equal.
+- **Matching.** A CRM hotel matches the booking data by its normalised name plus the shared alias map, never by catalogue id alone.
+- **Starting list.** The Vietnam hotels on our preferred lists plus every hotel with steady bookings in six months. Contracted ones started as Live, blacklisted ones as Dropped, the rest as Identified.
+- **Access.** The same sign-in as our sales dashboards, with a separate access list for the CRM. The contracting manager's CRM-only sign-in is refused by every other dashboard, checked one by one.
 
 ## Hard parts
 
-- **An id join glued hotels together.** A booked line's catalogue id can belong to a swapped or "or similar" hotel. Joining on id put one hotel's bookings on several others. I match on the normalised name and the alias map only, drop placeholder names like "Hotel booked by guest", and ignore cities in another country.
-- **"Quoted" was not what it looked like.** The Supply dashboard's quote panel sums rows per hotel, month, portal and day, so its "deals quoted" for a busy hotel was far above any real deal count. I switched to the Hotels view rule (one per deal and hotel, by PDF date). Then I looked again at what the contracting manager does with it: negotiate on what we actually book, not on what sellers quote. Quote counts came off the card, the phone and the Supply page.
-- **Room-level cost when the rooms have no common name.** Only part of our stays carry a catalogue room; the rest have whatever the portal called it ("Deluxe oceanview (breakfast included)"). I group names that differ only by bed type, meal plan, smoking or word order, treat sea and ocean as the same, fold them into the catalogue room when they match, and gather the small leftovers into "other room names". Room nights stay exact; only the labels are grouped.
-- **Videos bigger than a function can carry.** Room videos run far past Vercel's request and response limits. The browser now uploads straight to private storage with a short-lived signed token, and playback streams in byte ranges.
-- **My first phone version was a list.** I cut the phone layout down to a searchable list with the stage as a small pill. That defeated the point of a CRM: where each hotel stands and moving it on. I rebuilt it around the pipeline (stage tabs, swipe, one-tap moves) and put a pipeline card on Today. The rule I took from it: a simple view keeps the core loop on the first screen and cuts everything else.
-- **A sign-in for one app only.** The contracting manager needed to reach the CRM and nothing else. Accounts are shared across our dashboards, so I gave that account a site code that every other login refuses, and checked each one rejects it.
+- **An id join glued hotels together.** A booked line's catalogue id can belong to a swapped or "or similar" hotel, so joining on id put one hotel's bookings on several others. I match on the normalised name and the alias map only, drop placeholder names like "Hotel booked by guest", and ignore cities in another country.
+- **"Quoted" was not what it looked like.** The Supply dashboard's quote panel sums rows per hotel, month, portal and day, so its "deals quoted" for a busy hotel was far above any real deal count. I switched to the Hotels view rule, one per deal and hotel. Then I looked again at what the contracting manager does with it: negotiate on what we actually book. Quote counts came off the CRM in favour of booking data.
+- **Room-level cost when rooms have no common name.** Only part of our stays carry a catalogue room; the rest carry whatever the portal called it. I group names that differ only by bed type, meal plan, smoking or word order, treat sea and ocean as one, and fold them into the catalogue room when they match. Room nights stay exact; only the labels are grouped.
+- **My first phone version was a list.** It defeated the point of a CRM: where each hotel stands, and moving it on. I rebuilt it around the pipeline, with stage tabs, swipes and one-tap moves. The rule I took from it: a simple view keeps the core loop on the first screen and cuts everything else.
 
 ## How it evolved
 
-- **November 2026**: built from my spec and live the same day for the Vietnam contracting role, with the business head and the CBO as heads. A simplicity pass that evening: a two-group menu, one "Needs attention" chip instead of four, panel tabs named after the spec's sections, a lighter activity form. Categories re-tagged when the tier rule changed.
-- **December 2026**: the contracting manager's own sign-in replaced the placeholder, and every hotel moved to that account. Rooms and cost plus SIC or private, at the CBO's request. The phone app, then its rebuild around the pipeline, the name "30 Sundays Supply CRM" with its own icon, and an Install button. The hotel card and inspections from the business head's spec, the Supply page, inspections tied to Site visit done, categories renamed to Trailix's labels, and quote counts removed in favour of booking data.
+- **November 2026**: built from my spec and live the same day for the Vietnam contracting role, with the business head and the CBO as heads. A simplicity pass that evening: a two-group menu, one "Needs attention" chip instead of four, a lighter activity form.
+- **December 2026**: the contracting manager's own sign-in, with every hotel moved to it; rooms and cost at the CBO's request.
+- **December 2026**: the phone app, rebuilt around the pipeline and named "30 Sundays Supply CRM".
+- **Later in December 2026**: the hotel card and inspections from the business head's spec, the Supply page, and categories renamed to Trailix's labels.
 
 ## My role
 
-I wrote the spec, chose to build it rather than bend the sales CRM, and built the store, the API, the laptop page and the phone app. I wired it to the Supply dashboard and the Hotels view so its numbers match theirs, and checked that they do. I add people, take the business head's and the CBO's changes, and deploy and check every change live.
+I wrote the spec, chose to build it rather than bend the sales CRM, and built the store, the API, the laptop page and the phone app. I wired it to the Supply dashboard and the Hotels view so its numbers match theirs, and checked that they do. I add people, take the business head's and the CBO's changes, and check every change live.
