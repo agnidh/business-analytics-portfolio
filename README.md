@@ -1,6 +1,8 @@
-# Analytics and internal products at 30 Sundays
+# Solving problems through visibility and tooling at 30 Sundays
 
-I'm Agnidh Ghosh. I work in the founder's office at 30 Sundays, a couples-travel startup in Gurgaon backed by Info Edge and Bessemer Venture Partners. I own revenue analytics and program management end to end.
+I'm Agnidh Ghosh, a problem solver. Right now I solve problems through visibility and tooling: I find where the business is losing time, leads or money, then build the dashboards and tools that let the people closest to the problem see it and act on it, every day.
+
+I work in the founder's office at 30 Sundays, a couples-travel startup in Gurgaon backed by Info Edge and Bessemer Venture Partners, where I own revenue analytics and program management end to end.
 
 The sales function, nearly 200 sellers with their team leads, managers and business heads, runs its working day on the dashboards I designed, built and keep running. I did not build them from a brief. I did the calling myself, shadowed team leads and business heads in every business unit, ran time-and-motion studies on the sales floor, and studied the funnel before drawing a single screen. Then I reconciled every number against the source the business trusts, shipped, and kept them running month after month. Around them sit the leadership views, the supply and customer-experience tools, and the automation and AI work, 22 case studies in all.
 
@@ -85,7 +87,8 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 ## What runs through all of it
 
-- **Fieldwork and research first.** Calling, shadowing, time-and-motion studies, funnel analysis and reading how others solved the same problem come before any screen is drawn.
+- **The problem first.** Every product here starts from a problem someone in the business was living with, not from a request for a dashboard.
+- **Fieldwork and research next.** Calling, shadowing, time-and-motion studies, funnel analysis and reading how others solved the same problem come before any screen is drawn.
 - **One definition per number.** A booking, a reply, a working minute or a hotel's tier on a given date means the same thing on every screen, and the definition is written next to the number.
 - **Numbers proven before they ship.** Each product was reconciled against the source the business already trusted (finance views, the CRM, the dialer, the hotel catalogue), deal by deal until every gap had a reason.
 - **Built around the person who decides.** A seller gets their incentive and their waiting customers. A team lead gets the stage where the funnel breaks. A business head gets the month. The founders get the company.
