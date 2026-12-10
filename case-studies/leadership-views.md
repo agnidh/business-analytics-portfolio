@@ -1,6 +1,6 @@
 # Leadership and Business views
 
-A live, signed-in site for the founders, the CBO (chief business officer) and the business heads. Its Business view is what each business head presents to the founders: the month against target, leads, conversion and margin for their business unit, drilled down to the team lead and the seller. Around it sits the Leadership page, with every destination against target and margins month on month. Post-trip feedback on the same site is covered in [NPS intelligence](nps-intelligence.md).
+A live, signed-in site for the founders, the CBO and the business heads. Its Business view is what each business head presents to the founders: the month against target, leads, conversion and margin for their business unit, drilled down to the team lead and the seller. Around it sits the Leadership page, with every destination against target and margins month on month. Post-trip feedback on the same site is covered in [NPS intelligence](nps-intelligence.md).
 
 `Status: Live since August 2026 (Business view live since November 2026)` · `Users: founders, CBO, business heads, BU managers, finance head` · `Stack: Python on Vercel, Postgres, BigQuery mirror, Neon, HTML/JS`
 
@@ -30,13 +30,13 @@ There was a second, recurring cost. The founders review each business unit from 
 
 ### See where the month stands (the Leadership page, six stacked sections)
 
-- **Revenue target achievement, organisation level**: one card per month with target, revenue, achievement, conversion, AOV (average order value) and ARPS (average revenue per seller) by destination, plus a blended row. A month-to-date side block compares each month cut to the same day, so pace is like for like.
+- **Revenue target achievement, organisation level**: one card per month with target, revenue, achievement, conversion, AOV and ARPS by destination, plus a blended row. A month-to-date side block compares each month cut to the same day, so pace is like for like.
 - **Booking target achievement, BU1**: the same layout in bookings for the business unit whose targets are set in bookings rather than revenue.
 - **Margins**: metrics as rows, destination × month as columns. Flight, hotel, activity and add-on margin; each component's share of revenue; discounting; net booking value; total margin in rupees and as a percentage; margin per file and per seller. Cells are coloured by the month-on-month move (light within a point, dark beyond it), inverted for discounting and flight share, where a rise is bad. The two absolute rows are never coloured.
 - **Margin per seller by tenure**: a caret under margin per seller opens one row per tenure band, with a pill to switch between total, per file and per seller. The band rows add back to the total.
 - **Tenurity wise**: for each destination and tenure band, how many sellers sit below, near, or at or above their own target, measured in the unit their target is set in (bookings or revenue), with ARPS per band, an "other / off-roster" line, subtotals and a grand total.
 - **Leads**: leads in, required leads from the lead plan, allocated, allocated as a share of required, sellers rostered, sellers without a target, seller capacity rostered and active, and the share of active capacity used. Folded groups add lead score mix and conversion by score, bot-qualified vs not by score band, conversion by days to departure, and the day of allocation after the lead came in.
-- **Funnel**: stage rates from New to Sent, Customisation, Hot prospects, Commit and Booked, read at the same lead age; first response time as a P75 (the time within which three in four leads were called) for each call task in the cadence; talk time in total, per seller a day, and by stage.
+- **Funnel**: stage rates from New to Sent, Customisation, Hot prospects, Commit and Booked, read at the same lead age; first response time as a P75 for each call task in the cadence; talk time in total, per seller a day, and by stage.
 - **Hover definitions**: every row label in Leads and Funnel carries a definition naming the dashboard rule it copies.
 
 ### Slice it any way the meeting needs
@@ -101,13 +101,13 @@ There was a second, recurring cost. The founders review each business unit from 
 
 **Definitions.**
 - A booking counts on its booking date, at its booking value, with test deals excluded. Revenue on this site is the booking value; the sales dashboards value deals at the seller's sold version, and the page says so.
-- Net booking value is the booking value with GST and TCS taken back out. TCS (tax collected at source) is collected from the customer on overseas packages and passed to the government, so it is not our revenue. The rate depends on destination and booking date. From August 2026 a per-deal flag changed how the flight leg is taxed, so the margin query joins that flag for every deal rather than guessing from the date. Total margin is net booking value less total cost.
+- Net booking value is the booking value with GST and TCS (tax collected at source on overseas packages) taken back out. The TCS rate depends on destination and booking date. From August 2026 a per-deal flag changed how the flight leg is taxed, so the margin query joins that flag for every deal rather than guessing from the date. Total margin is net booking value less total cost.
 - Month-to-date target = the month's target × working days elapsed ÷ working days in the month. Working days are Monday to Saturday, minus company holidays.
-- Funnel stages are read at the same lead age in every column, so a young month is not compared with leads that have had longer to convert.
+- Funnel stages are read at the same lead age in every column.
 - Sellers = people with a target on the month's roster. Calling team leads count; non-calling team leads do not.
 - Every timestamp is shown in IST. The note log keeps the meeting time as IST wall-clock text, never converted.
 
-**Deploy.** One Vercel project serves the pages and the Python API. Page sources are assembled by small build scripts that put in the logo, the note-log block and the shared chips. A local test server writes notes to a throwaway file, so business heads never see test notes.
+**Deploy.** One Vercel project serves the pages and the Python API.
 
 ## Hard parts
 

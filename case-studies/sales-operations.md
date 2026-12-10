@@ -11,7 +11,7 @@ The operating side of my work at a couples-travel startup, away from the dashboa
 
 The company sells couples' holidays through its own sales team. A couple fills in a form on an ad, a seller calls them, builds an itinerary in the company's itinerary builder, revises it with them and closes the sale. Every step leans on things no dashboard shows. The seller has to know the destination. The catalogue of hotels, activities and transfers has to carry the right price and the right inclusions. And someone has to decide what happens when a couple goes quiet.
 
-When I joined the founder's office in April 2025, in the growth vertical reporting to the CEO, much of this ran on habit. New sellers learned mostly on the floor. The catalogue was one spreadsheet per destination, and requests to add or change an item came in over chat and email from both sales and operations. (The team calls each bookable item an SKU: one room type, one tour, one transfer.) Maldives was the hardest case. Almost every Maldives trip is a single resort stay bought through a destination management company (DMC), resort offers and inclusions change often, and a stale row turns straight into a wrong quote.
+When I joined the founder's office in April 2025, in the growth vertical reporting to the CEO, much of this ran on habit. New sellers learned mostly on the floor. The catalogue was one spreadsheet per destination, and requests to add or change an item came in over chat and email from both sales and operations. Maldives was the hardest case. Almost every Maldives trip is a single resort stay bought through a DMC, resort offers and inclusions change often, and a stale row turns straight into a wrong quote.
 
 In December 2025 I moved to revenue and partnerships under the CBO, to set up the sales execution layer. The questions changed. Leads closed as lost were rarely called again, so nobody knew how many of those couples still wanted a trip, or why they had dropped off. Team leads and managers changed sellers' daily lead counts over direct messages, often after the day's allocation had run. And the company was building its own CRM and moving calls and chats onto company tools, so someone from sales had to test each build against how sellers actually work before it reached the floor.
 
@@ -23,10 +23,10 @@ This case study covers that operational work. The dashboards and studies that me
 
 - **Modules and a classroom plan**: destination modules (geography, hotels, activities, transfers, how an itinerary fits together), a day-by-day plan for each joining batch, destination quizzes and a review of how competitors sell. I first shared them with the sales head in June 2025 and rewrote them after watching the sessions run.
 - **A checklist, not a script**: I sat in on customer calls and found that experienced sellers sold in quite different ways, and no single style worked for every seller or every couple. A fixed script would have taken away what the good ones did well. So the training sets out what a call must cover, and audits whether it was covered, not the order or the words.
-- **Visual material**: a map of each destination and printable pitch one-pagers, so a seller can place a couple's route at a glance and keep the pitch in front of them.
-- **Batch delivery**: with a sales trainer, each batch gets classroom days, mock calls with feedback, a founder's address and on-the-job tracking after it moves to the floor. I also tried small things for engagement, such as serving a destination's food on the day of its training. I can't separate the effect of those from everything else that changed.
+- **Visual material**: a map of each destination and printable pitch one-pagers.
+- **Batch delivery**: with a sales trainer, each batch gets classroom days, mock calls with feedback, a founder's address and on-the-job tracking after it moves to the floor. I also tried small things for engagement, such as serving a destination's food on the day of its training.
 - **New joiners onto the floor** (since August 2026): for each batch the training and quality manager sends the destination split, the business heads name a team lead per joiner, and I put the joiners on the rosters and dashboards with sign-ins and targets. A rule agreed with the business heads in late August 2026 gives a batch that joins early in the month a partial target from the month it reaches the floor, so both monthly batches start on the same footing.
-- **Video library for new tools** (September 2026): short videos on the new CRM, the Ozonetel dialer and DoubleTick, each cut into chapters by workflow, so a trainer or seller can jump to the one step they need.
+- **Video library for new tools** (September 2026): short videos on the new CRM, the Ozonetel dialer and DoubleTick, each cut into chapters by workflow.
 
 ### Pilot new offerings
 
@@ -61,6 +61,7 @@ This case study covers that operational work. The dashboards and studies that me
 
 ### Build pre-sales, then hand it to AI calling
 
+- **The team I managed**: five pre-sales callers, run day to day: shifts, scripts, call audits, hiring and the hand-back to sellers. Their voice data went into the AI pre-sales bot that later took over first calls.
 - **Script and process** (December 2025): a pre-sales script and process for calling back leads that sales had closed as lost.
 - **Which leads to call**: lost leads pulled from the CRM by how they were lost. The first lists were leads closed automatically after a run of unanswered calls, and leads lost after an itinerary had been sent.
 - **Back to sales**: when a caller found a couple still interested, they logged it in their own tracker and handed the lead back to a seller. I followed up with the seller from the tracker.
@@ -123,4 +124,4 @@ This case study covers that operational work. The dashboards and studies that me
 
 ## My role
 
-In the growth vertical I wrote and ran the sales training with a sales trainer, managed a small team that picked, priced and sold new offerings as pilots, ran the catalogue and its request flow until I handed it over, and kept the Maldives resort data current with the DMC and supply. Since December 2025, under the CBO, I set up pre-sales and managed its team until the first call moved to AI and the team moved to fulfilment, wrote the working rules for team leads and sellers, and tested tech's and vendors' builds on behalf of sales before they reached the floor.
+In the growth vertical I wrote and ran the sales training with a sales trainer, managed a small team that picked, priced and sold new offerings as pilots, managed the five-person pre-sales team whose voice data went into the AI pre-sales bot, ran the catalogue and its request flow until I handed it over, and kept the Maldives resort data current with the DMC and supply. Since December 2025, under the CBO, I set up pre-sales and managed its team until the first call moved to AI and the team moved to fulfilment, wrote the working rules for team leads and sellers, and tested tech's and vendors' builds on behalf of sales before they reached the floor.

@@ -19,7 +19,7 @@ The numbers that did exist disagreed. A seller's discount on one screen was not 
 
 ### See where the month stands
 
-- **Overall View**: country, team lead and seller rows in one table, each level collapsible. Columns: tag, RRR (required run rate: bookings or revenue still needed per working day), deficit (BU2 and BU3), commit, booked today, last booked, month target, achievement to date, incentive, discount and margin (plus AOV on BU2 and BU3). Every column sorts.
+- **Overall View**: country, team lead and seller rows in one table, each level collapsible. Columns: tag, RRR (required run rate), deficit (BU2 and BU3), commit, booked today, last booked, month target, achievement to date, incentive, discount and margin (plus AOV on BU2 and BU3). Every column sorts.
 - **Pace tags**: each row gets a tag from its pace against target on the working-day clock, from Rockstar and On track down to Need a push, Need help, Need attention and Critical. A manager can pull everyone marked Critical with one filter.
 - **Filters**: country, team lead, tenure, tag, seller and a name search, on every level at once.
 - **Month chips and custom dates**: the live month to date, the month before as a closed "review" month (final target, achievement, tags and incentive earned, with the forward-looking RRR and commit hidden), or any custom range. A red banner stops a range that crosses a month boundary, because monthly targets no longer mean anything there.
@@ -29,7 +29,7 @@ The numbers that did exist disagreed. A seller's discount on one screen was not 
 
 - **Commit**: the leads a seller has moved to commitment, frozen for the day. It holds every lead that was in commit at the start of the day plus every lead moved in since, so a lead that is lost at noon does not quietly vanish. The pop-up splits the day by slot (morning, spillover, working hours) and into "still in commit" and "dropped out today", with each lead's current status and lost reason.
 - **Booked today**: today's bookings, each tagged as planned (committed well before it booked) or flagged (booked within two hours of its commit, so it was never really on the plan). Click a flag to see both timestamps.
-- **Last booked**: how long since the seller's last booking, sortable, so a dry spell shows up before the month is lost.
+- **Last booked**: how long since the seller's last booking, sortable.
 
 ### Find the leads that need a follow-up
 
@@ -72,13 +72,13 @@ BU3 was built from the long-haul business head's own spreadsheet, so it opens on
 ### Daily product quiz
 
 - **What it is**: the tech team's quiz app, a short daily quiz on the product, run inside the dashboards. From September 2026, a Thailand, Bali or Vietnam seller or team lead had to finish the day's quiz before the dashboard opened.
-- **Server-side proxy**: the dashboard's server calls the quiz app with its own key. Identity comes from the signed-in session and destination from the roster, never from the browser, so nobody can take the quiz as someone else.
+- **Server-side proxy**: the dashboard's server calls the quiz app. Identity comes from the signed-in session and destination from the roster, never from the browser, so nobody can take the quiz as someone else.
 - **One pop-up, five question formats**: multiple choice, true or false, pick several, put in order, and match pairs. It submits, shows the score and an explanation for each question, then lets the seller into the dashboard. A low score never locks anyone out.
 - **Fail-open**: if the quiz app is down or slow, there is no gate. Time limits were tuned after a tight submit limit reported a failure on a quiz that had in fact been saved.
 - **Who is gated**: sellers and team leads on those three desks. Managers, leadership and admins are exempt, and a destination with no question bank is never gated.
 - **Compliance tab**: a Quiz tab for team leads and up, scoped like the dashboard (a team lead sees their team, a manager their destinations), read live from the quiz app. No copy of results is kept on our side.
-- **Safe to ship**: the code stayed inert until its keys were set, and was switched on only after an end-to-end test against the real quiz app and a browser test of every question format.
-- **Moved to Japan**: in October 2026 the gate was switched off on BU1 and BU2 with one setting, keys kept in place, and the quiz moved to BU3 for the Japan team only: a button they press when they choose, not a gate, with a completion list for the Japan team lead and admins. Each person always goes in under one canonical ID, because a blank or second ID would create junk records or split someone's history in the quiz app. When a finished quiz showed as pending, I traced it to the quiz app's test mode, where a retake replaces the finished attempt, and passed the fix to its owner.
+- **Safe to ship**: the code was switched on only after an end-to-end test against the real quiz app and a browser test of every question format.
+- **Moved to Japan**: in October 2026 the gate was switched off on BU1 and BU2, and the quiz moved to BU3 for the Japan team only: a button they press when they choose, not a gate, with a completion list for the Japan team lead and admins. Each person always goes in under one canonical ID, so the quiz app gets no junk records or split histories. When a finished quiz showed as pending, I traced it to the quiz app's test mode, where a retake replaces the finished attempt, and passed the fix to its owner.
 
 ### The surfaces around them
 

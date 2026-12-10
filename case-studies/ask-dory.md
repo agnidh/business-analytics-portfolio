@@ -9,13 +9,11 @@ Ask Dory is an MCP server that lets the CBO and the business heads ask business 
 
 ## The problem
 
-By November 2026 the leadership team had a lot of dashboards. Each had its own sign-in, its own tabs and its own small print. The CBO's questions rarely fit one page. "This hotel has bad feedback. Why?" needs guest comments from one dashboard, sales from another and the hotel's contract status from a third. So the questions came to me, and the CBO waited for the answer.
+A business problem first. The business heads and the CBO ran their part of the company from the dashboards, but every question the dashboards did not already answer came back to me, because they had no way to reach the data behind them. "This hotel has bad feedback. Why?" needs guest comments from one dashboard, sales from another and the hotel's contract status from a third, so the CBO waited for me.
 
-The obvious fix was a chatbot on top of the database. I didn't want that. A model writing its own SQL would skip the business rules the dashboards already encode: what counts as a booking, which date a sale belongs to, that hotels have a negative rate and not an NPS. It would give a different number from the dashboard the leader had looked at that morning, and nobody would know which one to trust. It would also put an AI bill on our side for every question.
+Pointing an AI assistant at the data was not enough. Our numbers only make sense with their definitions: what counts as a booking, which date a sale belongs to, what "negative" means on a hotel, which seller a deal is credited to. With no glossary of those terms, an assistant given a folder of data jumbles them and answers confidently and wrongly, with a different number from the dashboard the leader looked at that morning. So the job was to give leaders their own way to ask, with our definitions and rules built in, reading the same numbers the dashboards show.
 
-The leaders already used Claude at work. That changed the question. Could their own Claude do the thinking, while every number it used came from a dashboard's own data and rules? And could I see every question and answer, so I could correct the system instead of guessing how it was used?
-
-A business problem first. The business heads and the CBO ran their part of the company from the dashboards, but every question the dashboards did not already answer came back to me, because they had no way to reach the data behind them. Pointing an AI assistant at that data was not enough. Our numbers only make sense with their definitions: what counts as a booking, which date a sale belongs to, what "negative" means on a hotel, which seller a deal is credited to. With no glossary of those terms, an assistant given a folder of data jumbles them and answers confidently and wrongly. So the job was to give leaders their own way to ask, with our definitions and rules built in, reading the same numbers the dashboards show.
+The leaders already used Claude at work. Their own Claude could do the thinking, with no AI bill on our side, while every number it used came from a dashboard's own data and rules, and I could see every question and answer to correct the system instead of guessing how it was used.
 
 Then background research on how to build it. Zepto Tech's post "How Zepto Enables Seamless Shopping through AI" (on their TechXPress blog), about putting a company's own services inside an AI assistant through MCP, showed the shape: an MCP server leaders plug into their own Claude. I read it alongside research on MCP architectures and on how to stop an assistant from making things up. Two of its ideas carried straight over: check the person's context before answering (our first step on every question), and show data as it is instead of having the AI retype it. The rest came from watching how our leaders actually ask questions, and from every answer they marked wrong.
 
@@ -45,7 +43,7 @@ Then background research on how to build it. Zepto Tech's post "How Zepto Enable
 - **Calling on new leads**: per seller, team lead, destination or business unit: leads called, call attempts, connected leads, talk time, why dials failed. The like-for-like number across periods is the share connected on the lead's first working day, and a seller is set against their team and destination.
 - **Leads and capacity**: the lead plan against leads allocated, carry-over from last month, leads waiting, seller capacity on comparable days, and the Seller Config state with recent change requests.
 - **Productivity for BU2**: response time, asks left unanswered for a day, productive time against an eight-hour day.
-- **NPS splits**: couples against groups, by supplier type and by DMC (the local ground handler).
+- **NPS splits**: couples against groups, by supplier type and by DMC.
 
 ### Keep the answer honest
 
@@ -54,7 +52,7 @@ Then background research on how to build it. Zepto Tech's post "How Zepto Enable
 - **Right number, right row**: a line that names one destination or seller but carries a number the look-ups gave for another is blocked.
 - **Quote check**: every quoted passage must appear word for word in what the look-ups returned.
 - **Wording flags**: trips taken called "sold", a hotel's "NPS", internal jargon without a plain meaning, and a "main complaint" with no count behind it.
-- **Cause sentences noted**: a "because" with no number, quote or label behind it gets a gentle note. It doesn't block, so Claude can still reason.
+- **Cause sentences noted**: a "because" with no number, quote or label behind it gets a gentle note, not a block.
 - **Trust label**: each recorded answer is Verified (followed an approved answer), Dashboard-matched (every number from the tools) or Draft (something combined or estimated).
 - **Golden questions**: answered questions on closed periods are replayed every night against today's code and data, so a change that breaks an old answer shows up the next morning.
 
@@ -108,10 +106,10 @@ Was this right? Yes, no, or tell me what to change.
 ## How it works
 
 - **No AI on our server.** The leader's own Claude does the reasoning. The server holds rules and look-ups, so there is no model bill on our side and the answers use Claude's full ability.
-- **One serverless function** on Vercel serves the MCP endpoint, the sign-in and the control room. Sign-in is a small OAuth server (PKCE, dynamic client registration, refresh tokens): each person connects with their own dashboard email and password, and only people on the allowlist get in.
-- **The dashboards are the source.** Ask Dory never writes its own sales SQL. It calls each dashboard's own data feed with a service key that the dashboards accept on read requests only. The key lives on the servers, never in a browser or a link. Seller Config is read from our store, not from its page, because loading that page applies due changes.
+- **One serverless function** on Vercel serves the MCP endpoint, the sign-in and the control room. Sign-in is a small OAuth server: each person connects with their own dashboard email and password, and only people on the allowlist get in.
+- **The dashboards are the source.** Ask Dory never writes its own sales SQL. It calls each dashboard's own data feed with a service key that the dashboards accept on read requests only. Seller Config is read from our store, not from its page, because loading that page applies due changes.
 - **Refresh.** Feedback and supply data are copied into our own store on a schedule: supply every half hour in working hours, a full refresh every two hours, a sales warm-up every quarter hour so slow dashboard builds don't make a leader wait. A look-up uses a stored copy only while it is fresh; otherwise it fetches live.
-- **The register.** Every question, look-up (tool, filters, rows, time, and the numbers and texts it returned), answer, verdict and gap is stored in our own Neon Postgres store. The company database is read-only for analytics, so nothing is written there.
+- **The register.** Every question, look-up (tool, filters, rows, time, and the numbers and texts it returned), answer, verdict and gap is stored in our own Neon Postgres store; the company database is read-only for analytics.
 - **Every look-up needs a question.** The data tools refuse to run without the question's number, so every data pull is tied to a registered question.
 - **Rules that travel with the data.** Everything is in IST. Destination numbers count a booking by the deal's destination up to yesterday (the Leadership view's basis); seller numbers count everything the seller sold, live (the BU dashboards' basis), and the answer says which in one line. Discount is floored at zero and the answer says so. Hotel categories and contract status are taken on the deal's date from the hotel catalogue's change log. Fewer than ten responses is a small sample and is not ranked.
 - **Access.** The CBO first, then the business heads. Everyone currently sees every business unit.
@@ -132,7 +130,7 @@ Was this right? Yes, no, or tell me what to change.
 - **November 2026: supply on the main data** with the Supply dashboard's own filters; "sold" fixed to the booking date; like-for-like periods.
 - **November 2026: answer guards** (glossary, term notes, number check, calculator, golden questions) after a wrong answer about contracted hotels. Then two rounds from my own re-tests: plain words instead of dashboard jargon, counts behind every "main complaint", far fewer calls per question, quotes checked word for word, "My read" for judgment, and contract status on the date from the catalogue's change log.
 - **November 2026: first wave of access**, the CBO and the business heads.
-- **December 2026: sales, leads and sellers connected** through the read-only service key on the Leadership view, the three BU dashboards, the Lead allocation dashboard and our Seller Config store, after four rounds of tester and checker agents. The same week the Claude app connector was made tolerant of two typing slips seen when a business head first connected.
+- **December 2026: sales, leads and sellers connected** through the read-only service key on the Leadership view, the three BU dashboards, the Lead allocation dashboard and our Seller Config store, after four rounds of tester and checker agents.
 - **December 2026: lead plan against allocations**, carry-over leads, **calling on new leads** in every destination, and hotel categories renamed to the catalogue's own labels.
 
 ## My role

@@ -18,7 +18,7 @@ The tools that existed each saw one slice. The dashboards' first response time c
 ### See the team at a glance
 
 - **Response time tile**: P75 response time in working minutes, pooled over three kinds of response, with each kind shown beside it: WhatsApp reply, missed-call callback, and scheduled task done.
-- **Left unanswered**: WhatsApp messages with no reply, and missed calls with no callback, within 24 hours (Sundays and holidays don't count toward that window), each with how many are still open right now. In the live "Today" window these become "waiting for a reply now", since nothing today is a day old yet.
+- **Left unanswered**: WhatsApp messages with no reply, and missed calls with no callback, within 24 hours (Sundays and holidays don't count toward that window), each with how many are still open right now. In the live "Today" window these become "waiting for a reply now".
 - **Productive time**: talk, itinerary and chat time per seller per working day, as a share of an eight-hour day, drawn as a stacked bar with the talk time split into its four parts. In "Today" the yardstick is the working time elapsed so far, not a full day.
 - **Funnel tile**: conversion, leads allocated, share reaching Sent, bookings, PDFs and itinerary versions, all from the BU2 dashboard's own numbers for the same window.
 

@@ -101,7 +101,7 @@ BU1, BU2 and BU3 below are our business units, each a group of destinations.
 - Flags in transcripts: someone saying they can't hear, repeated hellos as the call opens, the line breaking, one side missing.
 - A model with seller fixed effects plus week, hour, call length, carrier and whether it was the first conversation with that customer; errors clustered by seller; a seller-by-seller sign test; the tightest pairs (same seller, same customer, both ways).
 - A blind read of flagged moments by Claude, with the platform hidden, to check the flags were real.
-- Audio per channel: the dialer's recordings are stereo, seller on one channel and customer on the other.
+- Audio per channel, from the dialer's stereo recordings.
 - For any later change: a same-hours daily series, before and after with seller, hour and weekday held equal, a blind read with the month hidden, and WhatsApp calls as a control.
 
 **What it pointed to.**
@@ -127,13 +127,13 @@ BU1, BU2 and BU3 below are our business units, each a group of destinations.
 
 **The question.** Mine, for a leadership review I presented: how does a lead become a trip today, step by step, and what does each automation actually do?
 
-**The data.** The voice bot's call and enrolment records, every WhatsApp bot flow and template (read through the DoubleTick API), CRM tasks and stage changes, dialer records, lead score events, WhatsApp calls, and the reservations desk's tickets for what happens after the sale.
+**The data.** The voice bot's call and enrolment records, every WhatsApp bot flow and template, CRM tasks and stage changes, dialer records, lead score events, WhatsApp calls, and the reservations desk's tickets for what happens after the sale.
 
 **The method.**
 - Pulled every bot flow and template and traced the wiring: which lead source gets which confirmation message, when nurturing starts and stops, what fires when a lead is closed for no response.
 - Read the voice bot's rules from its own records: which call plan a lead gets by score and arrival hour, how many calls, in which time slots.
 - Counted each step on a month of leads plus the most recent week.
-- Counted WhatsApp calls per call, not per event. Routing rings several phones, so event counts overstate misses.
+- Counted WhatsApp calls per call, not per event.
 - Tested the "needs correction" button by comparing each returned form with the lead it corrected.
 - Four reviewer agents before it went out. Every template's wording went into an appendix.
 
@@ -145,7 +145,7 @@ BU1, BU2 and BU3 below are our business units, each a group of destinations.
 - Time zones differ table by table: some store IST wall-clock time, some true UTC. A query tool that prints a "Z" after naive values makes IST look like UTC.
 - Event counts overcount when one call rings several phones.
 - "Not tested" is not "no effect". The deck says which.
-- The WhatsApp account key could read only the sales templates, so support and ops messages are out of scope.
+- Only the sales templates were readable, so support and ops messages are out of scope.
 
 ---
 

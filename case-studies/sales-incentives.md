@@ -76,7 +76,7 @@ The pieces don't line up on their own. The CRM records who owns a deal, but a co
 
 ## How it works
 
-- **Data.** The same Postgres pipeline as the sales dashboards: the bookings table, itinerary versions and pricing, the CRM's deal owner, and one roster file per month. Each month's inputs are cached in a dated folder, so a month can be rebuilt and checked later.
+- **Data.** The same Postgres pipeline as the sales dashboards: the bookings table, itinerary versions and pricing, the CRM's deal owner, and one roster file per month. Each month's inputs are cached in a dated folder.
 - **The monthly cycle.** Dashboards show the live estimate all month. After month-end: build, independent check, Google Sheets to the business heads, approved changes applied as settings, payroll fill, reconciliation, then the file goes to HR, who run the payout.
 - **Key definitions.**
   - A booking is paid in the month the CRM first confirmed it. A deal already paid in an earlier month is left out.
@@ -93,7 +93,7 @@ The pieces don't line up on their own. The CRM records who owns a deal, but a co
 - **A rule fixed after the fact.** A pricing fix corrected land margin on one destination, which would have changed deductions for months sellers had already seen on screen. The business chose to pay those months on the margin as shown at the time and use the corrected margin from the next month. The build reads the as-shown margin for those months, checks it equals the dashboard's figure for every seller, and shows the difference in the grey reference columns.
 - **Names.** Two sellers share one name, rosters use short names, the CRM full ones, and payroll legal ones. Matching on names alone would have paid the wrong person. Namesakes are split by ID in every pipeline and pinned to employee records in payroll, variants are matched by email, and every unmatched earner is printed.
 - **Lost files.** One month's workbooks and inputs lived in a scratch folder that was cleared. I rebuilt them as a proper script from the documented method and checked it against recorded per-person cases before trusting it. Since then every input is cached in a dated folder in the repository, and rerunning an old month reproduces it cell for cell.
-- **Google Sheets is not Excel.** Text never spills out of a frozen column, and cells can't be merged across one, so every legend line was cut at the first column's edge. The copier moves long labels past the frozen column, merges them across the table and sets each row's height from its text.
+- **Google Sheets is not Excel.** Every legend line was cut off at the frozen first column's edge, so the copier moves long labels past it, merges them across the table and sizes each row to its text.
 
 ## How it evolved
 

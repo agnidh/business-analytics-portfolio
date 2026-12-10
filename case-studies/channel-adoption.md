@@ -26,7 +26,7 @@ Once calls ran through one company number, new questions came from the floor. Wh
 - **An independent check before upload**: a validator built from the output files and the roster alone, not from the generator's code, looks for lost agent IDs, duplicate agents, names or numbers, and numbers with no recent calls. It caught real defects that the first round of checks, which reused the generator, had missed.
 - **Bulk-import files and login sheets**: the vendor's import templates are shaped differently from its exports, so they are generated from the finished files and can't disagree with them. Agent settings copy a live agent's configuration rather than the template's sample row, whose defaults were wrong. The import cannot set status, skills or deletions, so those go to the person doing the upload as a short list of portal steps. Each team got a reference sheet of logins and phones.
 - **Phone moves through the API**: a tool that points sellers' dialer phone rows at new numbers (official phones to personal ones) through the dialer's phone API. It is a dry run by default, can be applied to one seller first, and writes a rollback file every time it applies a change. The order was agreed with the business: the business head confirms each number, the dialer mapping changes, the WhatsApp vendor moves the account, and a test call in a room comes before go-live.
-- **Caller ID with the carriers**: how the sales number shows on a customer's phone. With one mobile carrier, the numbers were verified and a business display name set; with another, I coordinated the registration for whitelisting and business-name display, which leadership signed. A carrier's caller-display report and the call volume behind a carrier purchase order were both checked against our own dialer log before anyone relied on them.
+- **Caller ID with the carriers**: with one mobile carrier, the numbers were verified and a business display name set; with another, I coordinated the registration for whitelisting and business-name display, which leadership signed. A carrier's caller-display report and the call volume behind a carrier purchase order were both checked against our own dialer log before anyone relied on them.
 
 ### Route missed calls
 
@@ -37,9 +37,9 @@ Once calls ran through one company number, new questions came from the floor. Wh
 ### Set up the WhatsApp accounts (DoubleTick provisioning)
 
 - **Build plan and review workbook**: a script joins the month's roster with DoubleTick's member export, the Callyzer employee list and the dialer's agent list, and decides per person: create, already exists, or blocked (with the reason). It writes a plan file and an Excel workbook with Plan, Summary and Flags sheets for the business to review before anything is written.
-- **Dry run, apply, verify**: the runner shows the plan without a key, writes only after the literal word APPLY, and logs every call. It runs in phases in hierarchy order: corrections, then team leads (so managers exist), then sellers under their team leads, then calling licences. Verify compares the live team with the plan, member by member.
+- **Dry run, apply, verify**: the runner shows the plan, writes only after the literal word APPLY, and logs every call. It runs in phases in hierarchy order: corrections, then team leads, then sellers under their team leads, then calling licences. Verify compares the live team with the plan, member by member.
 - **Additions by default**: the business asked that existing accounts stay as they were, because operations use them. The runner refuses to create a phone number DoubleTick already has, and the few role and manager corrections the business did approve ran as their own named phase.
-- **What stays manual**: DoubleTick's API cannot change a member's name, email or phone, buy more seats or issue the API key, so those land on the Flags sheet for someone to do in the vendor's screen.
+- **What stays manual**: DoubleTick's API cannot change a member's name, email or phone or buy more seats, so those land on the Flags sheet for someone to do in the vendor's screen.
 - **Follow-on tools**: a batch adder for training batches (a CSV in, accounts under the named manager out) and a role-migration tool that moved every sales account to a new seller role by walking the reporting chain down from the sales heads, leaving owners and non-sales teams alone.
 
 ### See whether teams switched
@@ -60,7 +60,7 @@ Once calls ran through one company number, new questions came from the floor. Wh
 
 - **Lead-level drill-down** from any row: lead name first (deal ID underneath), the task, when it was closed, and the nearest Callyzer call. Download as CSV. The modal says "showing newest N of M" when a long list is capped; counts always come from the full aggregates.
 - **Filters**: destination, manager, team lead and a typeable person box; Today, Yesterday, last seven days, month to date, since go-live, or a custom range; date basis by activity date or, for new leads, by lead created; an opt-in switch to include team leads' own work; Reset scope and Reset all.
-- **Shareable views**: every filter lives in the page address, so a manager can send a link to exactly the view they mean.
+- **Shareable views**: every filter lives in the page address.
 - **Freshness**: a "data as of" badge that flags itself when the data is old, an Update data button, a go-live banner before the company-wide go-live, and a banner when the WhatsApp feed is running behind.
 - **How this is measured**: a collapsed footer with scope, every definition, data sources, people working leads who are on no roster, and task owners the matcher could not resolve.
 
@@ -84,7 +84,7 @@ Once calls ran through one company number, new questions came from the floor. Wh
 
 - **Data.** Postgres mirrors of the CRM task log, lead master and stage log, the dialer's call logs, the Callyzer webhook feed and the DoubleTick webhook events. A roster file per month carries each person's identities and hierarchy.
 - **Refresh.** The snapshot rebuilds every half hour from morning to late evening and on Update data, and is stored in our own Neon database so a page load serves it in seconds. Lead-level rows stay on the server and load only when someone opens a drill.
-- **Access.** Shared within the sales organisation, from the CBO to team leads, the people who coach those sellers.
+- **Access.** Shared within the sales organisation, from the CBO to team leads.
 - **How a dial works.** Every manual dial first rings the seller's own mobile from the sales number, then dials the customer. That is why a seller's phone that blocks the sales number locks the seller out, and why a carrier's counts for the sales number can include calls to our own staff.
 - **Monthly dialer upkeep.** Each month the agent list is checked against the roster and the dialer's own call log, joiners get agents and phones, and the identity map the dashboard uses is rebuilt.
 - **Ozonetel unit.** A completed call task by a roster person (tasks the voice bot closed are left out). It counts as *Ozonetel used* if a dialer call to that lead's phone or deal exists within three hours either side of the task being closed (any agent: the customer join decides, not the agent handle). Otherwise it counts as *Callyzer* if there is a personal-phone call, and otherwise as *marked without any call*. **Adoption = Ozonetel calls ÷ (Ozonetel + Callyzer)**: tasks marked done with no call are shown separately and kept out of the percentage.

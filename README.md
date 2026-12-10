@@ -3,7 +3,7 @@
 I'm Agnidh Ghosh, a problem solver. Right now I solve problems through visibility and tooling: I find where the business is losing time, leads or money, then build what lets the people closest to the problem see it and act on it, every day. Doing that has helped me gain expertise in two disciplines:
 
 - **Business intelligence.** I turn scattered data into one set of numbers a company trusts: one definition per metric, every figure reconciled deal by deal against the source finance uses, and delivered where decisions are made, in dashboards people open every working day and in an MCP server leaders query from their own Claude.
-- **Sales program management.** I take a problem from the person living with it to a product they use every day: discovery on the floor, scope and priorities, build, reconciliation, rollout and adoption, then running it month after month across more than a dozen live products. That includes moving the whole sales team onto a cloud dialer, the WhatsApp Business API platform and an in-house sales CRM.
+- **Sales program management.** I take a problem from the person living with it to a product they use every day: discovery on the floor, scope and priorities, build, reconciliation, rollout and adoption, then running it month after month across more than a dozen live products. That includes moving the whole sales team onto a cloud dialer, the WhatsApp Business API platform and an in-house sales CRM, and managing a five-person pre-sales team whose voice data went into our AI pre-sales bot.
 
 I work in the founder's office at 30 Sundays, a couples-travel startup in Gurgaon backed by Info Edge and Bessemer Venture Partners, where I own business analytics and sales program management end to end.
 

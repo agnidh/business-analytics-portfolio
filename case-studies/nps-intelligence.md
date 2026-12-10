@@ -9,7 +9,7 @@ A pipeline that turns every post-trip comment into a reason, an owner and the ho
 
 ## The problem
 
-After every trip the couple gets a WhatsApp form. One question asks whether they would recommend us; that gives the NPS (the share of promoters minus the share of detractors). Then each hotel and activity on the trip gets "Loved it", "Liked it" or "Not for me", with an optional reason or comment.
+After every trip the couple gets a WhatsApp form. One question asks whether they would recommend us; that gives the NPS. Then each hotel and activity on the trip gets "Loved it", "Liked it" or "Not for me", with an optional reason or comment.
 
 The score was easy. The why was not. When a destination's NPS fell, nobody could say whether it was one hotel, one tour, the on-trip support, or a seller promising something the package never had. The raw answers don't say. Guests type a hotel complaint under the day's tour because that was the only box for that date. Many comments are a single tapped option, and the same text can land twice. Some complaints are about rain or a delayed flight, which no supplier owns. And a rolling three-month NPS jumps when an old month drops out, so a "recovery" can be nothing more than a bad month leaving the window.
 
@@ -56,9 +56,9 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 ### A second source: post-trip calls
 
 - **What it is**: the reservations team calls couples after the trip and logs a verdict (positive, mixed or negative), what went well, what to fix and a quote. I found the log in November 2026 and compared it with the form trip by trip.
-- **How I connected to it**: the call log lives in the reservations team's own cloud Postgres database, outside the company database, and its port refuses outside addresses. Instead of asking for an address allowlist, I connected through Google's Cloud SQL connector, which signs in with a Google account. The tech team granted my account the database client role, and I read through a read-only login that cannot insert anything. It runs from my laptop for now: the Google sign-in has to be renewed every so often, so each review states the last day of calls it includes.
+- **How I connected to it**: the call log lives in the reservations team's own cloud Postgres database, outside the company database, and refuses outside addresses. Instead of asking for an address allowlist, I connected through Google's Cloud SQL connector with a read-only login. It runs from my laptop for now, on a Google sign-in that needs renewing, so each review states the last day of calls it includes.
 - **What it showed**: the calls reach trips the form never hears from, and they cover our own service, which the form does not ask about (it asks about hotels and tours). The two sources can tell different stories about the same trip.
-- **How it is used**: NPS stays the form's number on every surface, so it stays comparable month to month. The call is a second, named lens: "on the call", never "NPS". Each "what to fix" point gets one owner (trip manager, reservations, itinerary plan, sales promise, DMC, hotel) and an issue code inside it, both from Gemini, checked against a hand-labelled sample before the full run. It is in the monthly review and in per-hotel feedback workbooks. It is not on the dashboards yet, because the hosted pipeline would need its own service account with the same database role; that connection is with the tech team.
+- **How it is used**: NPS stays the form's number on every surface, so it stays comparable month to month. The call is a second, named lens: "on the call", never "NPS". Each "what to fix" point gets one owner (trip manager, reservations, itinerary plan, sales promise, DMC, hotel) and an issue code inside it, both from Gemini, checked against a hand-labelled sample before the full run. It is in the monthly review and in per-hotel feedback workbooks. It is not on the dashboards yet; the hosted connection is with the tech team.
 
 ### The NPS view for business heads
 
@@ -66,7 +66,7 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 - **Three tiles and three trend graphs**: NPS, the share of hotel ratings marked negative, and the share of activity ratings marked negative. Each tile shows the change, a bar with a marker at the target and the gap to it.
 - **Key pointers**: one card each for the overall trip, hotels and activities. Each card has a count line, one sentence built from a fixed template (no AI writes it), and the top reasons with their share. The reasons come from the tags of the [NPS classifier](nps-intelligence.md).
 - **Pop-ups**: the hotels or activities to fix first, with their own negative rate, how concentrated a reason is ("one hotel holds most of it"), whether the hotel is already blacklisted in the hotel catalogue (marked as solved), its collection tier, and what guests wrote. Option taps are counted; typed comments are quoted.
-- **Splits**: overall, couple vs multi-pax trips, trips with or without a collection hotel, supplier type (DMC, the local ground operator; online portal; or the hotel's own voucher), and DMC. A cell on too few responses shows a dash.
+- **Splits**: overall, couple vs multi-pax trips, trips with or without a collection hotel, supplier type (DMC, online portal, or the hotel's own voucher), and DMC. A cell on too few responses shows a dash.
 - **Collection hotels tab** (BU2): the share of hotel stays sold in the curated collection, and NPS with vs without one.
 - **Tasks**: a tracker per business unit (category, action, metric, timeline, status, outcome, mark done).
 
@@ -98,7 +98,7 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 
 ## How it works
 
-**Source.** The WhatsApp form's feedback table in Postgres, joined to the deal, its sold itinerary and the supply data (which hotel or activity, from which partner, which city). Post-trip calls come from the reservations team's database, read from the laptop through the Cloud SQL connector and joined on the deal; that log carries no destination, so the destination comes from the deal.
+**Source.** The WhatsApp form's feedback table in Postgres, joined to the deal, its sold itinerary and the supply data (which hotel or activity, from which partner, which city). Post-trip calls come from the reservations team's database, joined on the deal; that log carries no destination, so the destination comes from the deal.
 
 **The NPS itself uses no AI.** Promoters minus detractors on the trip question, computed in SQL. Every rebuild checks that the NPS values are unchanged by any attribution or labelling change.
 
@@ -123,7 +123,7 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 - **August 2026**: Gemini labels on comments: what each is about, then the specific failure and owning team for the ones we own. An "Ours to fix" section beside the supplier scorecards. By the end of the month, one two-level taxonomy (seven reasons, sub-reasons) replaced the theme-plus-nature split, which had confused readers.
 - **September 2026**: a full audit at the CTO's request: every moved comment and every negative reason read; new attribution, food, external and duplicate rules; a regression test suite. I settled the owner model: the owner follows the reason. Selectable rolling windows, city-level NPS, the review-window toggle, and a redesign that leads with "why NPS is off", matching the root-cause review deck I built for the CBO.
 - **October 2026**: NPS Pulse as its own tab. The first version (weekly NPS, the last four complete weeks against the four before, the bridge, top five good and bad, complaint types that grew or eased since the period before, the drag list) was reworked within days into the period-driven tab above, with one structured drill. Comments now sit on a line of their own deal. Labels moved to our own store.
-- **November 2026**: the deal-level view with the sold itinerary. The blacklist flag rebuilt on the Trailix API and dated by window. The Leadership NPS view went live. Post-trip calls found, connected read-only through Google's Cloud SQL connector, and compared with the form.
+- **November 2026**: the deal-level view with the sold itinerary. The blacklist flag rebuilt on the Trailix API and dated by window. The Leadership NPS view went live. Post-trip calls found, connected read-only and compared with the form.
 - **December 2026**: a health check of the labels, which found that tapped options should move to a fixed map (next). Hotel categories renamed to Trailix's own labels on the NPS view.
 
 ## My role

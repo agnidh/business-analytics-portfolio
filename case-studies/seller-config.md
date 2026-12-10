@@ -22,7 +22,7 @@ Managers also had no view of their own capacity: who is active today, how many l
 - **Summary cards**: active sellers out of all sellers in view, daily capacity of the active sellers, and the live buffer (leads waiting to be allocated) with a chip per destination. All of them follow the filters.
 - **Team table**: grouped by destination, then team lead, each group showing active count and leads per day. Each seller row shows status, leads per day, manager and any open request with its state.
 - **Filters**: destination, team lead, Active / Inactive, tenure band, and seller search.
-- **Warnings**: a banner once the morning cutoff has passed, and a list of roster sellers who have no row in the allocator's table (so they get no leads until the tech team adds them). Those rows show "Not in allocator sheet".
+- **Warnings**: a banner once the morning cutoff has passed, and a list of roster sellers who have no row in the allocator's table. Those rows show "Not in allocator sheet".
 
 ### Raise a change
 
@@ -31,7 +31,7 @@ Managers also had no view of their own capacity: who is active today, how many l
 - **Effective day**: today or the next working day (Sundays skipped). A same-day request raised after the morning cutoff is flagged late before it is sent.
 - **Split sellers**: a seller who takes leads in two destinations gets one count box per destination, and the total is their sum. A seller moved between destinations gets the new destination's box next to the old one, so the count can be moved across.
 - **Buffer check on allocations**: asking for more leads than the destination's buffer holds is refused at raise time, with the numbers. A bulk request is checked as a batch.
-- **Maker-checker** (one person raises, another approves): a team lead's request waits for the destination manager or business head. A manager's or head's request applies at once.
+- **Maker-checker**: a team lead's request waits for the destination manager or business head. A manager's or head's request applies at once.
 
 ### Approve and apply (Requests tab)
 

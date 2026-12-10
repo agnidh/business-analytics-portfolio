@@ -49,7 +49,7 @@ That last part was harder than it sounds. I designed the flows: the journeys, wh
 
 ### Templates
 
-- **Approved messages**: any message that opens a conversation must be a template Meta has approved. Ours cover confirmation, Quick Plan, learning messages, the seller intro, nudges, the apology, the itinerary link, the videos and operations notices. Most are utility templates; two of the learning messages are marketing.
+- **Approved messages**: our Meta-approved templates cover confirmation, Quick Plan, learning messages, the seller intro, nudges, the apology, the itinerary link, the videos and operations notices. Most are utility templates; two of the learning messages are marketing.
 - **Four kinds of button**: a reply (Looks Perfect), a form inside WhatsApp (Update Details), a link into the app (Review & Customise, View in App), or a WhatsApp call to the seller (Talk to an Expert, Call Now).
 - **Who writes them**: I designed the messages as part of each flow. In DoubleTick, the marketing team created most of the sales templates and a few came from other colleagues. I read every one, word for word, into the journey review.
 
@@ -61,8 +61,8 @@ That last part was harder than it sounds. I designed the flows: the journeys, wh
 
 ### Reading and managing bots through the MCP
 
-- **The connection**: DoubleTick offers an MCP server (Model Context Protocol, a standard way for an AI assistant such as Claude to call a product's tools). I connected it in November 2026 with its own key, since the public API key is refused, both in the project's Claude configuration and in a small Python client for scripts.
-- **Three tools**: find a tool, run a read, run a write. A write comes back first as a preview with a confirmation token that expires within minutes; nothing changes until I confirm it.
+- **The connection**: DoubleTick's MCP server, connected in November 2026 to my Claude setup and to a small Python client for scripts.
+- **Three tools**: find a tool, run a read, run a write. A write comes back first as a preview; nothing changes until I confirm it.
 - **Reads**: every active bot's steps, triggers and branches; every template's words and buttons; a bot's run history; and each run's log, with every API request and response and each condition's input and result. A summary script prints each bot as a numbered step list. The diagrams on this page were drawn from it.
 - **Writes**: used on a live bot once, for the chat-assignment fix, after building and testing the change on a separate bot.
 
@@ -113,8 +113,6 @@ That last part was harder than it sounds. I designed the flows: the journeys, wh
 **Look-ups and memory.** Bots call the lead module's API for a lead's stage and seller, and DoubleTick's assign API to hand over a chat. They remember what they have sent as attributes on the customer ("confirmation sent", "learning message two sent"), so a trigger that fires twice never sends twice. Timers and "wait until nine in the morning" steps handle timing.
 
 **Data.** Every DoubleTick message and call event lands in a Postgres mirror through a webhook that the tech team runs. Bot runs can also be read from chat logs and through the MCP. The mirror stores IST wall-clock time without a zone, so every comparison with another source converts both sides first.
-
-**Who designed and who built what.** I designed the flows: the journeys, triggers, branches and messages. DoubleTick's creator records show who built each one in the tool. The marketing team built the confirmation, Quick Plan, correction-form, learning and itinerary-video flows and created most templates; another colleague built the customisation videos. A colleague who administers the account built the call routing, no-response nudge, operations, support, HR and after-hours bots. DoubleTick's account manager built the chat-assignment bot and the operations call routing. I built the missed-call reply bot myself and fixed the chat-assignment bot through the MCP, and I own the account provisioning, the MCP connection, the checks above and the journey review.
 
 **Guard rails.** The provisioning runner refuses to change an existing account unless its phone is on an explicit list for that run, and never deletes. MCP writes need a preview and my confirmation. Every change to a live bot comes with a rollback written down before the save.
 

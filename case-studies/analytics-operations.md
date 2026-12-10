@@ -9,7 +9,7 @@ How I take in requests, plan and track the work, keep the live dashboards correc
 
 ## The problem
 
-I sit in the founder's office and own revenue analytics end to end. The people asking for work are the CBO (chief business officer), the heads of BU1, BU2 and BU3 (our business units, grouped by destination), their managers and team leads, and the supply team. Requests came in on WhatsApp, in meetings and in passing in the corridor. Nobody could see what was queued, what had been promised, or what had quietly slipped, me included.
+I sit in the founder's office and own revenue analytics end to end. The people asking for work are the CBO, the heads of BU1, BU2 and BU3 (our business units, grouped by destination), their managers and team leads, and the supply team. Requests came in on WhatsApp, in meetings and in passing in the corridor. Nobody could see what was queued, what had been promised, or what had quietly slipped, me included.
 
 The work also runs on a monthly cycle. Almost every dashboard depends on that month's roster, targets, lead plan and holidays. On the first of each month those values have to change in many places at once, and anything missed shows up as a wrong number in front of a business head.
 
@@ -30,7 +30,7 @@ Underneath sit four data systems that disagree: the Postgres operational databas
 
 ### Track the work (the analytics tracker)
 
-- **Tracker workbook, then a shared Google Sheet**: tabs for a dashboard inventory (link, status, audience, access, purpose, data source), a weekly-updates Gantt (one cell per dashboard per week of the month, each line tagged Launched, New, Change, Fix or Access and counted), issue logs for the tech team, the dialer vendor and the WhatsApp vendor (status, owner, next step), a pending list (decisions waiting on the business, tech, vendors, our own to-dos, monthly recurring), and a summary built from formulas. The build script writes each formula's value into the file, so the numbers show in previews and on phones.
+- **Tracker workbook, then a shared Google Sheet**: tabs for a dashboard inventory (link, status, audience, access, purpose, data source), a weekly-updates Gantt (one cell per dashboard per week of the month, each line tagged Launched, New, Change, Fix or Access and counted), issue logs for the tech team, the dialer vendor and the WhatsApp vendor (status, owner, next step), a pending list (decisions waiting on the business, tech, vendors, our own to-dos, monthly recurring), and a summary built from formulas.
 - **Working sheet**: a dashboard map (dashboard, then view, then section, with what it shows, filters, link and who sees it) with a "Reviewed by the CBO" tick box and a remarks column for the CBO, plus the weekly updates.
 - **Clear ownership of cells**: an AI assistant appends the current week's lines and adds new rows through a script. It never edits past weeks, my status cells or the CBO's columns; when it thinks a status changed, it writes a suggestion in its own column.
 
@@ -50,7 +50,7 @@ Underneath sit four data systems that disagree: the Postgres operational databas
 ### Document how the data fits together
 
 - **Data architecture reference**: a set of pages on where the company's data lives and how it joins. What each database schema is for, the core tables, how tables are keyed and indexed and which filters are slow, and the time-zone convention of each source. How a lead becomes a deal, stage by stage, and how IDs join across the CRM, the itinerary builder, WhatsApp and the dialer, with phones as the glue. For each of our apps: what it reads, how it refreshes, what it writes and which settings it needs. A map shows which system writes where.
-- **Generated, not typed**: the full reference of every schema, table, column, key and index comes from a script that reads only the database's system catalogue, never table rows, so no customer data can reach it. Rerunning the script refreshes it.
+- **Generated, not typed**: the full reference of every schema, table, column, key and index comes from a script that reads only the database's system catalogue, never table rows, so no customer data can reach it.
 - **Open questions, checked with aggregates only**: each page ends with what is not yet verified. A script checks those with counts, date ranges and value formats; it never selects names, phones or message text.
 - **Rules that save the most time**: a short list on the front page (where bookings and revenue come from, the two time conventions, how deal IDs are formed, soft deletes in the new CRM, never query backup copies) for anyone writing a new query.
 
@@ -69,7 +69,7 @@ Underneath sit four data systems that disagree: the Postgres operational databas
 
 ### Deploy and verify
 
-- **Deploy right after each change, then check the live site**: fetch the page or API and confirm the new code and data are there before calling it live. An explicit "hold" from the business always overrides this.
+- **Deploy right after each change, then check the live site** for the new code and data. An explicit "hold" from the business always overrides this.
 - **Fetch and merge before every production deploy.**
 - **Snapshot first, then live**: most dashboards open on a baked snapshot and refresh live in the background, so a slow database never shows an empty page.
 
@@ -90,13 +90,13 @@ Underneath sit four data systems that disagree: the Postgres operational databas
 
 ## How it works
 
-- **Request flow.** Business raises, I review and commit a date, the CBO watches the whole list and sets deadlines where needed. The requests app is the only Next.js and TypeScript app among our tools. It shares the dashboards' sign-in without writing to their account table, and keeps its own users, roles and data in its own database. It deliberately has no AI triage, SLA engine or notifications.
+- **Request flow.** Business raises, I review and commit a date, the CBO watches the whole list and sets deadlines where needed. The requests app shares the dashboards' sign-in without writing to their account table, and keeps its own users, roles and data in its own database. It deliberately has no AI triage, SLA engine or notifications.
 - **Weekly rhythm.** Each week's launches, changes, fixes and access changes go into the tracker as tagged lines. The issue logs carry only issues I raised myself, with the latest email or WhatsApp update appended and dated.
 - **Monthly rhythm.** Driver run, then rebakes and deploys of every roster-based app, then checks: the live month chips, the frozen copy of the month that just closed, sign-in scopes for movers, the lead plan file and the dialer agent list built from call logs.
-- **Deploys.** Each app is deployed from a flat staging folder to Vercel's Mumbai region, usually after re-baking its instant-load snapshot. Before deploying I check the build's own output line, syntax-check extracted page scripts, and parse changed SQL. After a deploy, the first refresh can still hit the previous instance, so I check again after a short wait before judging. Several work sessions (mine, and AI coding agents in their own checkouts) deploy straight from their own trees, and Vercel has no merge step; once, a deploy from a checkout that was behind put old code back on several dashboards for a few minutes. So every production deploy starts with fetching and merging the remote branch.
+- **Deploys.** Each app is deployed to Vercel, usually after re-baking its instant-load snapshot. Before deploying I check the build's own output line, syntax-check extracted page scripts, and parse changed SQL. After a deploy, the first refresh can still hit the previous instance, so I check again after a short wait before judging. Several work sessions (mine, and AI coding agents in their own checkouts) deploy straight from their own trees, and Vercel has no merge step; once, a deploy from a checkout that was behind put old code back on several dashboards for a few minutes. So every production deploy starts with fetching and merging the remote branch.
 - **Access model.** A signed session carries each person's site grants, so page views never touch the database; only sign-in, password changes and data refreshes do. Scopes come from a roster file shipped with each app and are read on every request, so a scope fix takes effect without anyone signing in again.
 - **Google Workspace access.** The Drive, Sheets and Slides scripts sign in as the analytics service account, so they reach only files someone has shared with it. Every write to a shared file checks first for edits made by people.
-- **Timezone rule.** Everything is reported in IST. Postgres stores IST wall-clock time without a zone; MongoDB stores true UTC. Python will happily compare the two and be wrong by the IST offset without any error, so both sides are converted to zone-aware times before any comparison.
+- **Timezone rule.** Everything is reported in IST. Postgres stores IST wall-clock time without a zone; MongoDB stores true UTC. Python will compare the two without complaint and be wrong by the IST offset, so both sides are converted to zone-aware times before any comparison.
 
 ## Hard parts
 

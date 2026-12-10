@@ -19,7 +19,7 @@ And the calls themselves happened outside the system. The CRM recorded that a ca
 
 ### Mockups: three directions and the decisions in them
 
-In June 2026, with Claude's help, I made the first mockups for a dialer inside IB: a clickable page called the Seller Workbench, a task dashboard for one seller's day. I sent it to the CBO (chief business officer) as "Dialler Mockups for the IB" on 25 June. The three directions share the same tasks, summary tiles, task drawer and outcome form. Only the layout of the day changes.
+In June 2026, with Claude's help, I made the first mockups for a dialer inside IB: a clickable page called the Seller Workbench, a task dashboard for one seller's day. I sent it to the CBO as "Dialler Mockups for the IB" on 25 June. The three directions share the same tasks, summary tiles, task drawer and outcome form. Only the layout of the day changes.
 
 - **A, call list**: one prioritised list, read top to bottom. Missed inbound calls get their own band at the top, latest first. Below them come bands for overdue, due now, soon and later today, each sorted by due time. A row shows the time (or how late the task is), the deal, its stage, the call attempt number, badges for a missed call and for a customer-requested callback, the deal value and an urgency pill.
 - **B, stage board**: the same tasks as columns, one per open stage, each with a count and the value in play. Cards carry the due time in their urgency colour and open in a pop-up.
@@ -32,7 +32,7 @@ In June 2026, with Claude's help, I made the first mockups for a dialer inside I
 The decisions built into the mockup:
 
 - **The home screen is a list of calls, not a list of deals.** A seller's day is a run of calls, so the first screen answers "who do I call now?"
-- **The customer who calls us comes first.** A missed inbound call outranks every task, because that customer is trying to reach us.
+- **The customer who calls us comes first.** A missed inbound call outranks every task.
 - **Calls start from the task.** Call now dials through the central dialer and opens the outcome form as the call is placed, so every outcome is logged against a call made from the system.
 - **The outcome sets the next step.** No response schedules another attempt. A callback becomes a task at the customer's time. A completed call at New moves the lead to Create Itinerary, and at Itinerary Sent moves it to Customisation. At other stages the lead stays put unless the seller moves it.
 - **System tasks and customer callbacks look different.** A callback is a promise made to a customer, so it carries its own badge and its own tile.
@@ -136,19 +136,19 @@ I ran the CRM's rollout to the sales team.
 
 ## How it works
 
-- **The mockups.** A single clickable HTML file, made with Claude, running on invented data with no back end, so the CBO, the tech lead and a business head could click through a seller's day before any code was written.
+- **The mockups.** A single clickable HTML file running on invented data with no back end, so the CBO, the tech lead and a business head could click through a seller's day before any code was written.
 - **The CRM.** Tech's system, inside IB, on the company's Postgres. A lead moves through a sales pipeline: New, Create Itinerary, Itinerary Sent, Customisation, Hot Potential, Commitment, then a partial and a full payment stage, or Lost. Each early stage has its own run of call tasks, and outcomes are logged per attempt. Lost reasons come from a fixed value list, and some appear only at certain stages.
 - **Who moves what.** The system makes the moves that follow a task or a payment: New to Create Itinerary, Itinerary Sent to Customisation, Commitment to booked, and the no-response close. Sellers make the rest by hand, including every move out of Customisation, Hot Potential and Commitment other than the booking.
 - **Calls and chats.** Calls go through the Ozonetel cloud dialer, which records them and keeps transcripts. Chats go through DoubleTick on one company number. The CRM posts events to DoubleTick, and its integration writes DoubleTick's message events back to a table we read.
 - **Owners.** A reassignment is kept in the CRM's event log. The stage log records the owner only at each stage move.
 - **Time.** The new CRM stores true UTC; Freshworks stored IST wall-clock time without a zone. Every read converts both to zone-aware IST before any comparison.
-- **Read only.** I read the CRM's tables through read-only logins and never write to it. Some of its tables sit behind a second read-only login, not the one our main dashboards use.
+- **Read only.** I read the CRM's tables through read-only logins and never write to it.
 - **Definitions written down.** A booking is a deal that reaches the partial-payment stage. A connected call is one of 30 seconds or more, the same rule as the dashboards. "Lost too soon" counts every call to the lead, picked up or not. PDFs made close together count as one, following the business head's rule.
 - **Sheets that people edit.** The spec lives in a Google Sheet owned by a business head and edited by several people. My tabs are built by scripts, but before touching a tab I check who changed it last. If it was a person, I edit cells in place and fold their edits into the script, instead of rebuilding the tab over their work.
 
 ## Hard parts
 
-- **A dialer in a browser tab.** A cloud dialer's login lives in the browser, and sellers switch leads, open IB twice, leave it idle and restart their laptops. If any of those drops the login, the seller can't call from the task. I wrote those everyday cases down and tested them before tech built the page, so every build could be checked against the same list.
+- **A dialer in a browser tab.** Sellers switch leads, open IB twice, leave it idle and restart their laptops, and any of those can drop a cloud dialer's login. I wrote those everyday cases down and tested them before tech built the page, so every build could be checked against the same list.
 - **Automatic labels that hide a person.** The lost reason "no response (automatic)" looks like the system's doing. In fact it fires the second a person closes the stage's last call task as no response, so it measures sellers running out the CRM's call tasks. The reverse trap came later: my first v2 draft said every stage move was made by hand, because the log's source field always reads "CRM". The changed-by field showed that the system makes a large share of the moves. I corrected the sheet before it was presented.
 - **Who owns the lead.** On a stage event, the owner is whoever moved the stage. In the new CRM, reassignments live only in an event log until the next move. Flags and drills go to the CRM's current owner, so a lead moved to another seller stops counting against the first.
 - **Two systems, one lead.** After cutover, a lead the new CRM had closed was reopened in the old one and sat on a seller's live list for weeks. Others were closed in the new CRM without the stage log hearing of it. The rule now: when the two disagree about a lead the new CRM has closed, it is closed.
@@ -157,7 +157,7 @@ I ran the CRM's rollout to the sales team.
 
 ## How it evolved
 
-- **June 2026**: the first mockups for a dialer inside IB, made with Claude: the Seller Workbench in three directions. Sent to the CBO on 25 June. The dialer's login tested in everyday browser cases.
+- **June 2026**: the first mockups for a dialer inside IB: the Seller Workbench in three directions. Sent to the CBO on 25 June. The dialer's login tested in everyday browser cases.
 - **July 2026**: on 20 July the mockups went to the tech lead as "the first cut", with eight test cases for the dialer's login inside IB. On 21 July they went to the BU2 business head.
 - **August 2026**: on 5 August the mockups were re-sent to the CBO on request, and IB's first call-list page was checked against them before the dialer pilot. Late in the month, tech's prototype was reviewed with ranked recommendations and the lost-reason list was cut down with the CBO.
 - **September 2026**: Maldives and New Zealand moved to the new CRM on 7 September, every destination by mid-month. Gap map and asks to tech; the sold-version pointer set; seller-training fixes and manager requests sent; the no-response hook built by tech; lost made to win same-second ties.
@@ -167,4 +167,4 @@ I ran the CRM's rollout to the sales team.
 
 ## My role
 
-Tech built and runs the CRM. I made the first mockups for the dialer inside IB, with Claude's help, and those mockups were the seed of the CRM. I wrote and ran the test cases for the dialer's login, checked the first build and tech's prototype against the mockups and against real sales data, and wrote my specification tabs in the business heads' sheet with a data point behind every row. I rolled the CRM out to the sales team, measured its adoption, and moved our dashboards onto it without double counting.
+Tech built and runs the CRM. I made the first mockups for the dialer inside IB, and those mockups were the seed of the CRM. I wrote and ran the test cases for the dialer's login, checked the first build and tech's prototype against the mockups and against real sales data, and wrote my specification tabs in the business heads' sheet with a data point behind every row. I rolled the CRM out to the sales team, measured its adoption, and moved our dashboards onto it without double counting.

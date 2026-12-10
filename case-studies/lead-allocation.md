@@ -9,7 +9,7 @@ A day-by-day view of where every new lead went (created, cleared for sale, hande
 
 ## The problem
 
-Leads arrive all day, mostly from Instagram and Facebook ads. An automatic allocator, built and run by the tech team, hands them to sellers in batches through the working day. Before a lead reaches anyone it has to pass two gates. It must be serviceable (a destination, a valid number of adults), and a voice bot (an automated qualifying call) must not have disqualified it. Each seller has a daily lead count, and a seller marked inactive gets nothing.
+Leads arrive all day, mostly from Instagram and Facebook ads. An automatic allocator, built and run by the tech team, hands them to sellers in batches through the working day. Before a lead reaches anyone it has to pass two gates. It must be serviceable (a destination, a valid number of adults), and a qualifying voice bot must not have disqualified it. Each seller has a daily lead count, and a seller marked inactive gets nothing.
 
 So when a business head said "my team didn't get enough leads yesterday", there were at least four possible answers. Marketing didn't deliver. The bot held leads back. Sellers were switched off. Or leads were sitting unallocated in a buffer. Nobody could tell which, quickly.
 
@@ -37,14 +37,14 @@ Every card below has a Graph / Table switch and its own CSV export. A grey "conv
 - **Departure date**: how far from allocation the couple plans to travel, from "within a month" to "four months or more", plus leads with no date captured.
 - **Lead score at allocation**: the score the lead had when it was allocated, not its score today. Admins only; managers see "Not enabled".
 - **Lost reasons**: share of lost leads by reason, with "Not a couple lead" highlighted.
-- **Pax mix at allocation** (pax = number of travellers): couples, couples with children, larger groups, odd numbers and solo travellers, as the system knew them at the moment of allocation. The children, odd and solo buckets open a **"why was this allocated?" pop-up** that sorts each such lead into a category: allowed by rule, trusted source (inbound call, referral), customer changed the value after the form, a gate miss on the original form, or Maldives (exempt by design). Each lead is listed by name so a manager can check it in the CRM.
+- **Pax mix at allocation**: couples, couples with children, larger groups, odd numbers and solo travellers, as the system knew them at the moment of allocation. The children, odd and solo buckets open a **"why was this allocated?" pop-up** that sorts each such lead into a category: allowed by rule, trusted source (inbound call, referral), customer changed the value after the form, a gate miss on the original form, or Maldives (exempt by design). Each lead is listed by name so a manager can check it in the CRM.
 - **Connect attempt tracking**: which call attempt the lead was on when the seller moved it to itinerary creation. A callback counts as its own attempt.
 - **When do serviceable leads arrive?**: demand by the hour leads were created, switchable between hourly, three-hour windows and overlapping shifts. The shift view marks the overnight window that no shift covers.
 
 ### Check supply against the plan
 
 - **Daily trend**: one row per creation day with Asked (the lead plan), Allocatable, Capacity (the sum of daily lead counts of sellers marked active that evening, read from the history kept by [Seller Config](seller-config.md)), Allocated, Buffer, and "Of allocated: spillover" (leads created in an earlier month). Asked and Capacity are zero on Sundays.
-- **Detailed report**: one button builds a multi-tab Excel workbook in the browser. There is a day-wise tab per destination, an overall day-wise tab, an overall by-destination tab, a non-roster allocations tab, a live allocatable snapshot, and a notes tab that defines every column. It follows the selected window, so it always matches the page.
+- **Detailed report**: one button builds a multi-tab Excel workbook in the browser. There is a day-wise tab per destination, an overall day-wise tab, an overall by-destination tab, a non-roster allocations tab, a live allocatable snapshot, and a notes tab that defines every column. It follows the selected window.
 - **Allocatable leads, live**: the allocator's own count of leads waiting right now (not with a seller, serviceable, not disqualified, not held by the voice bot, last enquiry within three weeks), by destination. It matches the buffer chips managers see in the allocator's screen and ignores the day filter.
 
 ### Find the person
@@ -78,7 +78,7 @@ Every card below has a Graph / Table switch and its own CSV export. A grey "conv
 ## How it works
 
 - **Data.** The Postgres mirror of the CRM (lead master, stage log, task log, lead score events), the allocator's live "allocatable leads" endpoint, Seller Config's history for daily capacity, and the monthly roster for team structure. The lead plan comes from the month's plan Google Sheet, stored as a small file per month.
-- **Refresh.** Live rebuild when the page opens and on Update data. A scheduled job rebuilds the fallback snapshot every morning and redeploys it. Python serverless function on Vercel, pinned to the Mumbai region.
+- **Refresh.** Live rebuild when the page opens and on Update data. A scheduled job rebuilds the fallback snapshot every morning and redeploys it.
 - **Access.** The same sign-in as the sales dashboards. Admins (business-head level and up) see everything. A named list of managers can open it without the lead-score card.
 - **Definitions in plain words.**
   - *Serviceable* is the CRM's own flag: a destination, valid adults, an even number of adults (Maldives exempt), and since late August 2026 children accepted in every destination. The flag freezes once a lead is allocated and is never re-scored, so each past day keeps the rule that applied that day.

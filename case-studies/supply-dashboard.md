@@ -9,7 +9,7 @@ One page for the CBO and the supply team that shows which hotels and activities 
 
 ## The problem
 
-A 30 Sundays trip is built from things we buy from someone else: hotel nights, activities, transfers. We buy them from a local ground partner (a DMC, or destination management company), from an online wholesale portal, or now and then from the hotel itself. The CBO owned supply and kept asking the same questions. Which hotels do sellers quote, and which ones sell? Are we using the rates we signed? What do we earn per room night, and through which channel? Which hotels make guests unhappy?
+A 30 Sundays trip is built from things we buy from someone else: hotel nights, activities, transfers. We buy them from a DMC, from an online wholesale portal, or now and then from the hotel itself. The CBO owned supply and kept asking the same questions. Which hotels do sellers quote, and which ones sell? Are we using the rates we signed? What do we earn per room night, and through which channel? Which hotels make guests unhappy?
 
 Nothing we had could answer them. The CRM knows deals, not hotel lines. The itinerary builder stores every version of a trip as a block of JSON. Invoices sit in another table, with supplier names typed by hand. The Looker and Metabase reports were built around bookings and revenue, not around a hotel stay.
 
@@ -38,7 +38,7 @@ My first version ran on CSV extracts the CBO pulled by hand. They rolled every a
 ### See what we earn (Margins and pricing)
 
 - **Margin**: by month, destination, hotel, city, the portal the seller priced on, activity, activity vendor and component (hotels, activities and transfers apart). Margin uses the price the couple actually paid after the deal's discount. At the CBO's request there is no "take rate" anywhere: margin in rupees and per room night only.
-- **Price bands**: the spread of price per room night by city, destination, city and star, star and hotel, so an outlier rate stands out.
+- **Price bands**: the spread of price per room night by city, destination, city and star, star and hotel.
 - **Average price by check-in month**: by hotel and room type, hotel, city, destination, star or room type, as a chart or as values. It is the on-screen twin of the price workbook.
 
 ### See who we buy from (Supply base)

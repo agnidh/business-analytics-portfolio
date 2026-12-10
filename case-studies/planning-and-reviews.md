@@ -31,12 +31,12 @@ The annual plan had the same need at a larger scale. Leadership's goal table gav
 
 ### Review the month (the deck)
 
-- **Slide two**: a snippet of the Leadership view's first table (target, revenue, achievement, leads, bookings, conversion, sellers, AOV or average order value, ARPS or average revenue per seller) for the month just closed against last month in full, colour-coded by the month-on-month move.
+- **Slide two**: a snippet of the Leadership view's first table (target, revenue, achievement, leads, bookings, conversion, sellers, AOV, ARPS or average revenue per seller) for the month just closed against last month in full, colour-coded by the month-on-month move.
 - **Margin profile**: margin by component and flight share, straight after slide two.
 - **What went well, what did not**: at most six points each, drawn only from slide two and margin. Each point first answers "target met, yes or no", then gives the percentage change, then the values.
 - **Leads**: leads against the lead plan by week, lead quality as the high-score share, and conversion by lead score and by months to departure.
 - **Supply**: for the curated hotel collection, the share of quotes, the share of bookings, and conversion from first quote to booking, in every destination.
-- **NPS**: month-on-month NPS framed as a problem statement, with its cause taken from post-trip calls: each call note is tagged with a fixed issue code and an owner (on trip, before the trip, plan, reservations, DMC or local ground operator, hotel).
+- **NPS**: month-on-month NPS framed as a problem statement, with its cause taken from post-trip calls: each call note is tagged with a fixed issue code and an owner (on trip, before the trip, plan, reservations, DMC, hotel).
 - **Next month's plan**: one slide that reads its numbers straight from the plan sheet, then one blank "month done / month next" slide per business head to fill in the meeting.
 - **Appendix of answer pages**: two per destination (month by month; week by week and day by day), plus deep dives. Questionable numbers on the main slides carry a small "detail" link that jumps to the page holding the answer, and every answer page has "Back to slide N".
 

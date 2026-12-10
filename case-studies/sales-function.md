@@ -1,6 +1,6 @@
 # Sales dashboards: what the sales function runs on
 
-The sales function at 30 Sundays is nearly 200 sellers, their team leads and managers, the business heads and the CBO (chief business officer). Every one of them runs their working day on dashboards I designed, built and keep running. A seller opens them to see what they will earn and who is waiting for a reply. A team lead opens them to see where the team's funnel is breaking. A manager sees which team needs them, a business head sees productivity and the month, and the CBO sees the company. The numbers people quote in reviews, and the screenshots they pass around, come from here.
+The sales function at 30 Sundays is nearly 200 sellers, their team leads and managers, the business heads and the CBO. Every one of them runs their working day on dashboards I designed, built and keep running. A seller opens them to see what they will earn and who is waiting for a reply. A team lead opens them to see where the team's funnel is breaking. A manager sees which team needs them, a business head sees productivity and the month, and the CBO sees the company. The numbers people quote in reviews, and the screenshots they pass around, come from here.
 
 `Status: live, used every working day by sellers, team leads and managers in all three business units (sign-in logs)` · `Users: sellers, team leads, managers, business heads, CBO, founders, finance` · `Stack: Python on Vercel, Postgres, Neon, MongoDB, HTML/JS`
 

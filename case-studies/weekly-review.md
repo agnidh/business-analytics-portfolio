@@ -17,11 +17,11 @@ The sales dashboards answer "where is the month right now". A review needs more 
 
 ### Prepare the numbers for the meeting
 
-- **Overview**: business head, country, team lead and seller rows. Clicking a team lead opens their sellers, sorted worst achievement first, so the conversation starts where it is needed. Every column header sorts.
+- **Overview**: business head, country, team lead and seller rows. Clicking a team lead opens their sellers, sorted worst achievement first. Every column header sorts.
 - **Target vs achieved (through yesterday)**: target, booked, achievement, trend and trend as a share of target. The headline stops at yesterday so it does not jump while today's bookings come in. Colour sits on the trend alone, in six bands from zero to well ahead.
 - **Weekly targets with carry-over**: each week's target is the month's target pro-rated by the week's working days, plus whatever the previous week fell short. The carried amount shows under the target, so a seller sees exactly why this week's number is higher.
 - **Achievement tags**: Rockstar, Ahead, On track, Need help, Critical, banded on the same trend figure the row shows, so the tag never disagrees with the number next to it. A tag filter pulls everyone in one band.
-- **Last seven days**: bookings (or revenue) per day for the past week. A day with nothing reads as a red dash, not a zero, so gaps stand out.
+- **Last seven days**: bookings (or revenue) per day for the past week. A day with nothing reads as a red dash, not a zero.
 - **Team efficiency**: for each team lead and country, how many sellers sit in each trend band.
 - **Health metrics**: first response time, revenue, AOV, discount and margin. Discount and margin turn red at the same thresholds the incentive deducts on, so a red cell on the review means a deduction on the payout.
 - **Funnel view** (toggle): leads and the share reaching Sent, Customisation and Commit, plus conversion, coloured red, yellow or green against the parent level.
@@ -49,7 +49,7 @@ The sales dashboards answer "where is the month right now". A review needs more 
 
 ### Keep a record between meetings
 
-- **Actions register (July to August 2026)**: an action was raised against a seller and tied to one or more metrics, with the seller's team lead as owner. The metric's value was stamped at that moment, so the next review could ask "did it work?" and not only "did you do it?". Open actions rolled forward into every later week with a week-by-week trail. Owners added remarks as an append-only thread, so nobody's earlier note was lost. Actions were closed or dropped, never deleted.
+- **Actions register (July to August 2026)**: an action was raised against a seller and tied to one or more metrics, with the seller's team lead as owner. The metric's value was stamped at that moment, so the next review could ask "did it work?" and not only "did you do it?". Open actions rolled forward into every later week with a week-by-week trail. Owners added remarks as an append-only thread. Actions were closed or dropped, never deleted.
 - When the business head rebuilt the review on their new template in August 2026, they asked for the register to come off the screen. Its data and the code behind it are kept. Today the follow-ups recorded in the tool are the call audit's.
 
 ### Months, ranges and freshness
