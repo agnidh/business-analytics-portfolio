@@ -1,6 +1,6 @@
-# Calling and WhatsApp rollout
+# Dialer and WhatsApp API platform rollout
 
-The set-up behind the sales team's move to a company cloud dialer (Ozonetel) and a company WhatsApp Business account (DoubleTick): dialer agents and phones built from the roster, WhatsApp accounts created through the vendor's API, missed-call routing and caller ID, and a dashboard that shows, from the whole company down to one seller, whether the switch really happened.
+The move of the whole sales team onto a company cloud dialer (Ozonetel) and the WhatsApp Business API platform (DoubleTick): dialer agents and WhatsApp accounts built from the roster through the vendors' APIs, missed-call routing and caller ID, and an adoption dashboard that shows, from the whole company down to one seller, whether the switch really happened.
 
 `Status: Adoption dashboard live since September 2026 (two-destination pilot from August 2026) · missed-call fallback designed, on hold` · `Users: CBO, business heads, managers, team leads` · `Stack: Python on Vercel, Postgres (CRM, dialer and WhatsApp mirrors), Neon snapshot store, Ozonetel exports and API, DoubleTick API`
 

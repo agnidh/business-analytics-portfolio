@@ -1,6 +1,6 @@
-# Seller Config: maker-checker for lead capacity
+# Seller Config: the lead management system
 
-A request-and-approval tool where team leads and managers switch sellers on and off for lead allocation, change daily lead counts and hand out extra leads, with every approved change written straight to the lead allocator.
+The lead management system the sales function runs on. Business heads, managers and team leads use it to decide who gets leads and how many: switch sellers on and off, set each seller's daily lead count, hand out extra leads from the unallocated buffer, pause a team for a holiday and restore it afterwards. Every request goes through maker-checker approval and is written straight to the lead allocator, with a full history of who asked, who approved and what changed.
 
 `Status: Live since September 2026` · `Users: team leads, managers, business heads, founder's office` · `Stack: Python on Vercel, the allocator's read and write API, Neon Postgres, Vercel cron`
 

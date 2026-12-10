@@ -80,7 +80,7 @@ This case study covers that operational work. The dashboards and studies that me
 
 - **Dialer page in the itinerary builder** (August 2026): I tested tech's build against the approved mockup and listed the gaps in order of harm. Logging a call should move the lead's stage. Notes and past calls should sit next to the task. The list should be a queue sorted by urgency (overdue, due now, soon) rather than a flat table. And the columns should be the ones a seller acts on, not a manager's report. I offered to work live leads on it myself before it went to the team.
 - **New CRM** (September 2026): fixes from the seller training sessions, such as allowing a stage change without a call when a remark is given, putting Hot Potential before Sales Commitment, and showing due and overdue tasks. The rest is in [the CRM case study](crm-product.md).
-- **Cloud dialer and WhatsApp Business** (August and September 2026): the Ozonetel and DoubleTick pilot and roll-out, written up in [Calling and WhatsApp rollout](channel-adoption.md).
+- **Cloud dialer and WhatsApp Business** (August and September 2026): the Ozonetel and DoubleTick pilot and roll-out, written up in [Dialer and WhatsApp API platform rollout](channel-adoption.md).
 - **Itinerary builder issues**: wrong hotel links in the PDF, flight fares that jumped when the itinerary was created, and the Maldives price gap, each raised to tech with test cases.
 
 ## How it works

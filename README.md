@@ -3,9 +3,9 @@
 I'm Agnidh Ghosh, a problem solver. Right now I solve problems through visibility and tooling: I find where the business is losing time, leads or money, then build what lets the people closest to the problem see it and act on it, every day. Doing that has made me an expert in two disciplines:
 
 - **Business intelligence.** I turn scattered data into one set of numbers a company trusts: one definition per metric, every figure reconciled deal by deal against the source finance uses, and delivered where decisions are made, in dashboards people open every working day and in an MCP server leaders query from their own Claude.
-- **Program management.** I take a problem from the person living with it to a product they use every day: discovery on the floor, scope and priorities, build, reconciliation, rollout and adoption, then running it month after month across more than a dozen live products. That includes company-wide moves to a cloud dialer, WhatsApp Business and an in-house sales CRM.
+- **Sales program management.** I take a problem from the person living with it to a product they use every day: discovery on the floor, scope and priorities, build, reconciliation, rollout and adoption, then running it month after month across more than a dozen live products. That includes moving the whole sales team onto a cloud dialer, the WhatsApp Business API platform and an in-house sales CRM.
 
-I work in the founder's office at 30 Sundays, a couples-travel startup in Gurgaon backed by Info Edge and Bessemer Venture Partners, where I own business intelligence, revenue analytics and program management end to end.
+I work in the founder's office at 30 Sundays, a couples-travel startup in Gurgaon backed by Info Edge and Bessemer Venture Partners, where I own business analytics and sales program management end to end.
 
 The sales function, nearly 200 sellers with their team leads, managers and business heads, runs its working day on the dashboards I designed, built and keep running. I did not build them from a brief. I did the calling myself, shadowed team leads and business heads in every business unit, ran time-and-motion studies on the sales floor, and studied the funnel before drawing a single screen. Then I reconciled every number against the source the business trusts, shipped, and kept them running month after month. Around them sit the leadership views, the supply and customer-experience tools, and the automation and AI work, 22 case studies in all.
 
@@ -22,20 +22,20 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/sales-dashboards.md"><img src="assets/cards/bu1-overall-thailand-drill.jpg" alt="BU sales dashboards"></a><br><b><a href="case-studies/sales-dashboards.md">BU sales dashboards</a></b><br>One dashboard per business unit, opened every working day: the month against target, what should close today, the leads that need a follow-up and each seller's incentive.</td>
-<td width="50%" valign="top"><a href="case-studies/command-views.md"><img src="assets/cards/team-view-manager-teams.jpg" alt="Sales dashboards by role"></a><br><b><a href="case-studies/command-views.md">Sales dashboards by role</a></b><br>One question-led dashboard each for the team lead, the seller and the manager, across every unit: "your team will reach this much of target, and the funnel breaks at Customisation".</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="case-studies/productivity-view.md"><img src="assets/cards/bu2-view-tiles-tip.jpg" alt="Productivity dashboard"></a><br><b><a href="case-studies/productivity-view.md">Productivity dashboard</a></b><br>How fast each seller replies and calls back, which customers are left waiting, and where the working day goes, beside the funnel.</td>
-<td width="50%" valign="top"><a href="case-studies/weekly-review.md"><img src="assets/cards/review-commit-drill.jpg" alt="Weekly review tools"></a><br><b><a href="case-studies/weekly-review.md">Weekly review tools</a></b><br>The weekly seller review: each seller's numbers prepared, today's plan, sales hygiene and structured audits of recorded calls.</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="case-studies/sales-incentives.md"><img src="assets/cards/bu1-incentive-popup.jpg" alt="Sales incentives"></a><br><b><a href="case-studies/sales-incentives.md">Sales incentives</a></b><br>The monthly incentive run for every seller and team lead in three business units, from the scheme rules to payroll.</td>
+<td width="50%" valign="top"><a href="case-studies/seller-config.md"><img src="assets/cards/sc-approvals.jpg" alt="Seller Config: the lead management system"></a><br><b><a href="case-studies/seller-config.md">Seller Config: the lead management system</a></b><br>How business heads, managers and team leads ask for leads: who gets leads, how many each day, extra leads from the buffer, holiday pauses. Maker-checker approvals, written straight to the lead allocator.</td>
 <td width="50%" valign="top"><a href="case-studies/lead-allocation.md"><img src="assets/cards/lead-allocation-funnel.jpg" alt="Lead allocation dashboard"></a><br><b><a href="case-studies/lead-allocation.md">Lead allocation dashboard</a></b><br>Where every new lead went, day by day, against what each destination asked for.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/seller-config.md"><img src="assets/cards/sc-approvals.jpg" alt="Seller Config: maker-checker for lead capacity"></a><br><b><a href="case-studies/seller-config.md">Seller Config: maker-checker for lead capacity</a></b><br>Team leads request who gets leads and how many, managers approve, and approved changes reach the allocator before the morning run.</td>
-<td width="50%" valign="top"><a href="case-studies/channel-adoption.md"><img src="assets/cards/adoption-doubletick-gap.jpg" alt="Calling and WhatsApp rollout"></a><br><b><a href="case-studies/channel-adoption.md">Calling and WhatsApp rollout</a></b><br>The move to a company dialer and WhatsApp Business, set up from the roster and tracked down to the person holding the gap.</td>
+<td width="50%" valign="top"><a href="case-studies/channel-adoption.md"><img src="assets/cards/adoption-doubletick-gap.jpg" alt="Dialer and WhatsApp API platform rollout"></a><br><b><a href="case-studies/channel-adoption.md">Dialer and WhatsApp API platform rollout</a></b><br>The whole sales team moved onto a cloud dialer and the WhatsApp Business API platform: accounts built from the roster through the vendors' APIs, missed-call routing, and adoption tracked down to each seller.</td>
+<td width="50%" valign="top"><a href="case-studies/sales-dashboards.md"><img src="assets/cards/bu1-overall-thailand-drill.jpg" alt="BU sales dashboards"></a><br><b><a href="case-studies/sales-dashboards.md">BU sales dashboards</a></b><br>One dashboard per business unit, opened every working day: the month against target, what should close today, the leads that need a follow-up and each seller's incentive.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="case-studies/command-views.md"><img src="assets/cards/team-view-manager-teams.jpg" alt="Sales dashboards by role"></a><br><b><a href="case-studies/command-views.md">Sales dashboards by role</a></b><br>One question-led dashboard each for the team lead, the seller and the manager, across every unit: "your team will reach this much of target, and the funnel breaks at Customisation".</td>
+<td width="50%" valign="top"><a href="case-studies/productivity-view.md"><img src="assets/cards/bu2-view-tiles-tip.jpg" alt="Productivity dashboard"></a><br><b><a href="case-studies/productivity-view.md">Productivity dashboard</a></b><br>How fast each seller replies and calls back, which customers are left waiting, and where the working day goes, beside the funnel.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="case-studies/weekly-review.md"><img src="assets/cards/review-commit-drill.jpg" alt="Weekly review tools"></a><br><b><a href="case-studies/weekly-review.md">Weekly review tools</a></b><br>The weekly seller review: each seller's numbers prepared, today's plan, sales hygiene and structured audits of recorded calls.</td>
+<td width="50%" valign="top"><a href="case-studies/sales-incentives.md"><img src="assets/cards/bu1-incentive-popup.jpg" alt="Sales incentives"></a><br><b><a href="case-studies/sales-incentives.md">Sales incentives</a></b><br>The monthly incentive run for every seller and team lead in three business units, from the scheme rules to payroll.</td>
 </tr>
 </table>
 
