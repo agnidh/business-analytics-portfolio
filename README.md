@@ -1,6 +1,6 @@
 # Solving problems through visibility and tooling at 30 Sundays
 
-I'm Agnidh Ghosh, a problem solver. Right now I solve problems through visibility and tooling: I find where the business is losing time, leads or money, then build what lets the people closest to the problem see it and act on it, every day. Doing that has made me an expert in two disciplines:
+I'm Agnidh Ghosh, a problem solver. Right now I solve problems through visibility and tooling: I find where the business is losing time, leads or money, then build what lets the people closest to the problem see it and act on it, every day. Doing that has helped me gain expertise in two disciplines:
 
 - **Business intelligence.** I turn scattered data into one set of numbers a company trusts: one definition per metric, every figure reconciled deal by deal against the source finance uses, and delivered where decisions are made, in dashboards people open every working day and in an MCP server leaders query from their own Claude.
 - **Sales program management.** I take a problem from the person living with it to a product they use every day: discovery on the floor, scope and priorities, build, reconciliation, rollout and adoption, then running it month after month across more than a dozen live products. That includes moving the whole sales team onto a cloud dialer, the WhatsApp Business API platform and an in-house sales CRM.
@@ -65,7 +65,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/whatsapp-automation.md"><img src="assets/cards/diagram-bot-lead-confirmation.jpg" alt="WhatsApp bots I designed"></a><br><b><a href="case-studies/whatsapp-automation.md">WhatsApp bots I designed</a></b><br>The flows that move a lead from its first message to a seller: designed, built, fixed through MCP and monitored.</td>
+<td width="50%" valign="top"><a href="case-studies/whatsapp-automation.md"><img src="assets/cards/diagram-bot-journey.jpg" alt="WhatsApp bots I designed"></a><br><b><a href="case-studies/whatsapp-automation.md">WhatsApp bots I designed</a></b><br>One WhatsApp journey from the first message to the trip: every flow, message and branch designed as one system, fixed through MCP and watched.</td>
 <td width="50%" valign="top"><a href="case-studies/ask-dory.md"><img src="assets/cards/ask-dory-inbox.jpg" alt="Ask Dory: an MCP server for Claude"></a><br><b><a href="case-studies/ask-dory.md">Ask Dory: an MCP server for Claude</a></b><br>Leaders could not reach the data behind the dashboards. Now they ask in their own Claude, with our glossary and rules built in, and get checked answers.</td>
 </tr>
 <tr>

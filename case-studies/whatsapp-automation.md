@@ -1,10 +1,10 @@
 # WhatsApp bots I designed
 
-The WhatsApp bot flows I designed for the company's sales, operations and support numbers, the templates and integrations behind them, and the tooling I use to set up the sales team's accounts, read every bot, and find and fix what breaks.
+The WhatsApp journey every lead goes through, from the first message to the trip, designed as one system across the sales and operations numbers: details confirmed in seconds, a first plan before any seller calls, the voice bot's fallbacks, chats and calls routed to the right seller, no-response nudges in the seller's name, the missed-call apology I built, and the operations flows after the sale. Every bot is read, fixed and watched through MCP.
 
 `Status: Live (flows I designed; most built in DoubleTick by the marketing team, the account admin and the vendor's account manager; the missed-call reply bot built by me; sales WhatsApp company-wide since September 2026; bot reading and fixing through DoubleTick's MCP since November 2026)` · `Users: sellers, team leads and managers, operations and support agents, the marketing team that built most customer flows in DoubleTick` · `Stack: DoubleTick Bot Studio, DoubleTick public API and MCP server, CRM and lead-module webhooks, Python, Postgres webhook mirror`
 
-![Lead confirmation: seconds after an enquiry the couple confirms or corrects its brief, then gets a first itinerary before any seller calls](../assets/screens/diagram-bot-lead-confirmation.jpg)
+![One WhatsApp journey from the first message to the trip: what the customer receives, the bot logic and every branch behind it, and where each step lands.](../assets/screens/diagram-bot-journey.jpg)
 *Diagram of how it works.*
 *Diagrams are drawn from the live bot definitions. Names, numbers and phone numbers are left out.*
 
@@ -93,10 +93,11 @@ That last part was harder than it sounds. I designed the flows: the journeys, wh
 
 <table>
 <tr>
+<td width="50%" valign="top"><a href="../assets/screens/diagram-bot-lead-confirmation.jpg"><img src="../assets/screens/diagram-bot-lead-confirmation.jpg" alt="Lead confirmation: seconds after an enquiry the couple confirms or corrects its brief, then gets a first itinerary before any seller calls"></a><br><sub>Lead confirmation: seconds after an enquiry the couple confirms or corrects its brief, then gets a first itinerary before any seller calls</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/diagram-bot-follow-ups.jpg"><img src="../assets/screens/diagram-bot-follow-ups.jpg" alt="Follow-ups by stage: timed messages and the seller's no-response nudge, each stopping as soon as the lead moves on"></a><br><sub>Follow-ups by stage: timed messages and the seller's no-response nudge, each stopping as soon as the lead moves on</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/diagram-bot-calls.jpg"><img src="../assets/screens/diagram-bot-calls.jpg" alt="WhatsApp calls ring the chat's owner, then the seller's manager; a missed incoming call gets an apology within seconds"></a><br><sub>WhatsApp calls ring the chat's owner, then the seller's manager; a missed incoming call gets an apology within seconds</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="../assets/screens/diagram-bot-calls.jpg"><img src="../assets/screens/diagram-bot-calls.jpg" alt="WhatsApp calls ring the chat's owner, then the seller's manager; a missed incoming call gets an apology within seconds"></a><br><sub>WhatsApp calls ring the chat's owner, then the seller's manager; a missed incoming call gets an apology within seconds</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/diagram-bot-chat-assignment.jpg"><img src="../assets/screens/diagram-bot-chat-assignment.jpg" alt="The chat-assignment bot after my fix: a seller check before the assignment, so a reply that comes before allocation waits cleanly"></a><br><sub>The chat-assignment bot after my fix: a seller check before the assignment, so a reply that comes before allocation waits cleanly</sub></td>
 </tr>
 </table>
