@@ -61,7 +61,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 <table>
 <tr>
 <td width="50%" valign="top"><a href="case-studies/whatsapp-automation.md"><img src="assets/cards/diagram-bot-lead-confirmation.jpg" alt="WhatsApp bots I designed"></a><br><b><a href="case-studies/whatsapp-automation.md">WhatsApp bots I designed</a></b><br>The flows that move a lead from its first message to a seller: designed, built, fixed through MCP and monitored.</td>
-<td width="50%" valign="top"><a href="case-studies/ask-dory.md"><img src="assets/cards/ask-dory-inbox.jpg" alt="Ask Dory: an MCP server for Claude"></a><br><b><a href="case-studies/ask-dory.md">Ask Dory: an MCP server for Claude</a></b><br>Leaders ask business questions in their own Claude and get answers built from the dashboards' numbers, checked.</td>
+<td width="50%" valign="top"><a href="case-studies/ask-dory.md"><img src="assets/cards/ask-dory-inbox.jpg" alt="Ask Dory: an MCP server for Claude"></a><br><b><a href="case-studies/ask-dory.md">Ask Dory: an MCP server for Claude</a></b><br>Leaders could not reach the data behind the dashboards. Now they ask in their own Claude, with our glossary and rules built in, and get checked answers.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="case-studies/ai-workbench.md"><img src="assets/cards/diagram-ai-workbench.jpg" alt="My Claude and MCP workbench"></a><br><b><a href="case-studies/ai-workbench.md">My Claude and MCP workbench</a></b><br>Read-only connections to every data source, an operating manual and review agents, with guardrails.</td>
