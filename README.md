@@ -22,8 +22,8 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/command-views.md"><img src="assets/cards/team-view-manager-teams.jpg" alt="Sales dashboards by role"></a><br><b><a href="case-studies/command-views.md">Sales dashboards by role</a></b><br>One dashboard each for the team lead, the seller and the manager, every section a question answered first: "your team will reach this much of target, and the funnel breaks at Customisation".</td>
-<td width="50%" valign="top"><a href="case-studies/sales-dashboards.md"><img src="assets/cards/bu1-overall-thailand-drill.jpg" alt="BU sales dashboards"></a><br><b><a href="case-studies/sales-dashboards.md">BU sales dashboards</a></b><br>One per business unit, opened every working day: the month against target, what should close today, the leads that need a follow-up and each seller's incentive.</td>
+<td width="50%" valign="top"><a href="case-studies/sales-dashboards.md"><img src="assets/cards/bu1-overall-thailand-drill.jpg" alt="BU sales dashboards"></a><br><b><a href="case-studies/sales-dashboards.md">BU sales dashboards</a></b><br>One dashboard per business unit, opened every working day: the month against target, what should close today, the leads that need a follow-up and each seller's incentive.</td>
+<td width="50%" valign="top"><a href="case-studies/command-views.md"><img src="assets/cards/team-view-manager-teams.jpg" alt="Sales dashboards by role"></a><br><b><a href="case-studies/command-views.md">Sales dashboards by role</a></b><br>One question-led dashboard each for the team lead, the seller and the manager, across every unit: "your team will reach this much of target, and the funnel breaks at Customisation".</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="case-studies/productivity-view.md"><img src="assets/cards/bu2-view-tiles-tip.jpg" alt="Productivity dashboard"></a><br><b><a href="case-studies/productivity-view.md">Productivity dashboard</a></b><br>How fast each seller replies and calls back, which customers are left waiting, and where the working day goes, beside the funnel.</td>
@@ -43,7 +43,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/leadership-views.md"><img src="assets/cards/leadership-business-months.jpg" alt="Leadership, Business and NPS views"></a><br><b><a href="case-studies/leadership-views.md">Leadership, Business and NPS views</a></b><br>What the founders and business heads review: the month against target, the Business view a head presents, margins month on month and post-trip feedback.</td>
+<td width="50%" valign="top"><a href="case-studies/leadership-views.md"><img src="assets/cards/leadership-business-months.jpg" alt="Leadership, Business and NPS views"></a><br><b><a href="case-studies/leadership-views.md">Leadership, Business and NPS views</a></b><br>What each business head presents to the founders: the month against target, leads to bookings and margin by destination, plus margins month on month and post-trip feedback.</td>
 <td width="50%" valign="top"><a href="case-studies/planning-and-reviews.md"><img src="assets/cards/diagram-planning.jpg" alt="Planning and monthly reviews"></a><br><b><a href="case-studies/planning-and-reviews.md">Planning and monthly reviews</a></b><br>An annual plan model leaders can argue with, and a review deck that rebuilds itself without overwriting edits.</td>
 </tr>
 </table>
