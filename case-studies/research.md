@@ -21,7 +21,7 @@ BU1, BU2 and BU3 below are our business units, each a group of destinations.
 
 *December 2026*
 
-**The question.** My own, for the CBO and the business heads: if I sat beside our sellers, their team leads and their customers for a month, what would I see? Who are our customers, how does a seller's day really go, where does the time go, and what do the sellers who do well month after month do differently?
+**The question.** My own, for the CBO and the business heads. I had already done time-and-motion studies in person on the sales floor, sitting with sellers and team leads; this one asked the same thing at a scale no one can time by hand: if I sat beside every seller, team lead and customer for a month, what would I see? Who are our customers, how does a seller's day really go, where does the time go, and what do the sellers who do well month after month do differently?
 
 **The data.** A month of system traces: every dialer call and its transcript, every WhatsApp message, CRM tasks and stage changes, itinerary versions and PDFs, the itinerary builder's own event log (in MongoDB), and the sign-in log of our dashboards. For customer types, an earlier month's conversations.
 

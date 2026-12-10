@@ -1,6 +1,6 @@
 # BU sales dashboards
 
-Three sales dashboards, one per business unit, that tell every seller, team lead and manager where the month stands against target, what should close today, and which leads need a follow-up.
+Three sales dashboards, one per business unit, that every seller, team lead and manager opens every working day: where the month stands against target, what should close today, which leads need a follow-up, and what each seller is earning. Team leads and business heads run their reviews from them, and the screenshots passed around the sales floor come from here.
 
 `Status: Live since July 2026 (BU3 since September 2026)` · `Users: sellers, team leads, managers, business heads, CBO, founders` · `Stack: Python serverless on Vercel, Postgres, BigQuery (until August 2026), Neon, vanilla HTML/JS`
 

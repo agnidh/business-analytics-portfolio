@@ -1,6 +1,6 @@
-# BU2 productivity view
+# Productivity dashboard (BU2)
 
-A page for the BU2 business head and their team leads that shows how fast each seller answers customers, which customers are left waiting, and how much of the working day goes into calls, itineraries and chat, set next to that seller's funnel.
+The dashboard the BU2 business head and team leads run the day on: how fast each seller answers customers, which customers are left waiting, and how much of the working day goes into calls, itineraries and chat, set next to that seller's funnel. It came out of my time-and-motion studies on the sales floor and the BU2 business head's ask to see productivity, not just outcomes.
 
 `Status: Live since November 2026 (labelled beta)` · `Users: BU2 business head, managers, team leads, leadership` · `Stack: Python serverless on Vercel, Postgres, MongoDB, Neon, vanilla HTML/JS`
 

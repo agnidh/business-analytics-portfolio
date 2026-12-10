@@ -1,10 +1,10 @@
-# Role-based sales views
+# Sales dashboards by role
 
-A family of sales views that gives each role (business head, manager, team lead, seller) one screen that answers its own daily question, from "will my team hit target" to "which customer should I call first".
+The dashboards each role in sales opens first thing every working day. A team lead sees whether the team will hit target and the stage where its funnel breaks. A seller sees what they will earn at each slab and what each slab needs today. A manager sees which team needs them and who can take more leads. Around them sit the BU1 command centre on live data, tickets that tell a team lead where to step in, and a unified dashboard across the three business units. They were designed from calling leads myself, shadowing team leads and business heads in each unit, time-and-motion studies on the sales floor and a research review of how sales dashboards are built and read.
 
-`Status: BU1 view live since October 2026 · Simple Sales view live (static, refreshed for reviews) since December 2026 · Intervention view experimental since December 2026 · Unified Sales view in preview · Master view folded into the Leadership view` · `Users: business heads, managers, team leads, sellers, CBO` · `Stack: Python on Vercel, Postgres, Neon, HTML/JS, statsmodels`
+`Status: Team lead, Seller and Manager dashboards live since December 2026 · BU1 command centre live since October 2026 · Intervention view experimental since December 2026 · Unified Sales view in preview · Master view folded into the Leadership view` · `Users: business heads, managers, team leads, sellers, CBO` · `Stack: Python on Vercel, Postgres, Neon, HTML/JS, statsmodels`
 
-![Manager tab: the month's flags as boxes, then team leads worst to best with where each stands against target, today's plan with Plan in sync, and incentive.](../assets/screens/bu1-view-manager.jpg)
+![A team lead's morning: will the team hit target, where the funnel breaks against company thresholds, and every seller's stage rates, first-call and itinerary times.](../assets/screens/team-view-funnel.jpg)
 *Demo data: names are invented and every number is randomised. Layout, features and logic are real.*
 
 ## The problem
@@ -13,11 +13,25 @@ The [sales dashboards](sales-dashboards.md) for each business unit (BU1 / BU2 / 
 
 Each unit had grown its own version. BU1 counted targets in bookings; BU2 and BU3 counted revenue. Conversion appeared under half a dozen names on different bases, and three different scales decided whether a seller was "on track". The CBO had to sign in to several sites and reconcile them in their head. Managers read every WhatsApp chat to find where to step in.
 
-The asks came from several directions. I drew a command screen for BU1 and put it on live data for the business heads; the BU1 business head later sent their own redesign of its manager screens. The CBO wanted one view instead of several sign-ins, and later asked for the breaches view and the productivity view to be reconciled into one. Leadership pointed out that the three units were running like three separate companies. Managers wanted to stop reading chats. Each view below answers one of those asks, and each changed how I built the next.
+The asks came from several directions. I drew a command screen for BU1 and put it on live data for the business heads; the BU1 business head later sent their own redesign of its manager screens. The CBO wanted one view instead of several sign-ins, and later asked for the breaches view and the productivity view to be reconciled into one. Leadership pointed out that the three units were running like three separate companies. Managers wanted to stop reading chats. Each dashboard below answers one of those asks, and each changed how I built the next.
 
 ## What it does
 
-### BU1 view: one screen per role on live data
+### Team lead, Seller and Manager dashboards: one question per section, answer first
+
+- **Three dashboards**: Team lead, Seller and Manager, each a list of the questions that role asks every morning, answered in order. They reconcile the BU1 command centre (rule breaks) and the [BU2 productivity dashboard](productivity-view.md) (reply speed and productive time) into one page per role, for every business unit.
+- **Where are leads dropping?**: the funnel drawn as a funnel, each step coloured against company thresholds, and "Funnel breaks at" naming the stage furthest below its threshold. Last seven days day by day, expandable to sellers.
+- **How does this month compare?**: yesterday, month to date and the same days last month for new leads, Sent, Customisation, Commit, bookings and revenue.
+- **Will we hit target?**: done, should-be-today, target and "will reach" on one pace bar. "Will reach" projects each stage from open leads and the recent pace, using how leads at that stage actually booked by month end in earlier months; the weakest stage decides. Below it, what is needed every working day at each stage. The new-lead need is capped at what a seller of that tenure gets on a good day, so the rest has to come from leads already in the pipeline.
+- **Are commits in line?**: needed per day, commits due today, commits spilled over, booked today, and bookings day by day against the daily need. Every number clicks through to its deals, with whether each booking came from a commit.
+- **What else is wrong?**: the top five problems beyond the funnel, each against a stated benchmark (customers waiting over a day, live rule breaks, sellers overloaded, slow first call, slow itinerary, reach, and a first quote priced well above what customers in that destination book). Each clicks through team lead, seller, lead.
+- **Seller productivity and response time**: productive time against an eight-hour day (talk, itinerary building, chat), WhatsApp reply and missed-call callback times as P75s against a half-hour threshold, and chats left unanswered for a day.
+- **Seller page**: what I earn now and at 100, 120 and 150% of target, with the bookings and stage counts needed per working day for each; my month against last month; who is waiting for my reply (all, over an hour, over a day), each with an "Open in DoubleTick" link; where I lose leads.
+- **Manager page**: which team needs me; will each destination hit target; who can take more leads today, from free task slots.
+- **Where to act**: a pop-up mapping each kind of problem to the place it is fixed (the CRM, DoubleTick, this view, Seller Config, Ask Dory, the supply and hotel views, or the weekly review tools).
+- **Date filter**: today, yesterday or month to date. A section menu follows the scroll.
+
+### BU1 command centre: one screen per role on live data
 
 - **View as**: Manager, Team lead or Seller, with a name box that filters as you type. Sellers, team leads and managers are locked to their own view; business heads and leadership can pick anyone.
 - **Manager and Team lead tabs (the Sales view)**: one table per team lead or seller with sections for Revenue, Where I stand (target, booked, pace, tag), Today's plan (booked today, Commit for today, Commit still live, required run rate, "Plan in sync" status) and Incentive (current earning, next slab, potential earning, discount or land margin against its threshold).
@@ -36,20 +50,6 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 - **Business head tab (experimental)**: periods across the page (today, yesterday, month to date, last month to date, rolling weeks, previous months), one grid of every metric, coloured against each column's comparison period. One click opens a deep dive per metric that blames only what a seller controls (attendance, handling, discount, component mix), places each seller against destination peers, and lists the smallest set of sellers who hold most of the gap. An "Actions" button asks Gemini for suggestions and drops any line containing a number that is not in the data.
 - **Seller performance, month on month**: for the business head and above only. Each seller's month-by-month record against target and conversion, set against the destination's own conversion.
 - **Update data**: re-runs every feed, with a "data as of" stamp per feed and a short quote card while it works.
-
-### Simple Sales view: one question per section, answer first
-
-- **Three pages**: Team lead, Seller, Manager, each a list of plain questions.
-- **Where are leads dropping?**: the funnel drawn as a funnel, each step coloured against company thresholds, and "Funnel breaks at" naming the stage furthest below its threshold. Last seven days day by day, expandable to sellers.
-- **How does this month compare?**: yesterday, month to date and the same days last month for new leads, Sent, Customisation, Commit, bookings and revenue.
-- **Will we hit target?**: done, should-be-today, target and "will reach" on one pace bar. "Will reach" projects each stage from open leads and the recent pace, using how leads at that stage actually booked by month end in earlier months; the weakest stage decides. Below it, what is needed every working day at each stage. The new-lead need is capped at what a seller of that tenure gets on a good day, so the rest has to come from leads already in the pipeline.
-- **Are commits in line?**: needed per day, commits due today, commits spilled over, booked today, and bookings day by day against the daily need. Every number clicks through to its deals, with whether each booking came from a commit.
-- **What else is wrong?**: the top five problems beyond the funnel, each against a stated benchmark (customers waiting over a day, live rule breaks, sellers overloaded, slow first call, slow itinerary, reach, and a first quote priced well above what customers in that destination book). Each clicks through team lead, seller, lead.
-- **Seller productivity and response time**: productive time against an eight-hour day (talk, itinerary building, chat), WhatsApp reply and missed-call callback times as P75s against a half-hour threshold, and chats left unanswered for a day.
-- **Seller page**: what I earn now and at 100, 120 and 150% of target, with the bookings and stage counts needed per working day for each; my month against last month; who is waiting for my reply (all, over an hour, over a day), each with an "Open in DoubleTick" link; where I lose leads.
-- **Manager page**: which team needs me; will each destination hit target; who can take more leads today, from free task slots.
-- **Where to act**: a pop-up mapping each kind of problem to the place it is fixed (the CRM, DoubleTick, this view, Seller Config, Ask Dory, the supply and hotel views, or the weekly review tools).
-- **Date filter**: today, yesterday or month to date. A section menu follows the scroll.
 
 ### Intervention view: tickets for where a lead needs a team lead
 
@@ -81,16 +81,8 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-commit-popup.jpg"><img src="../assets/screens/bu1-view-commit-popup.jpg" alt="The commit pop-up: every lead in Commit today with its window, seller, team lead and status now."></a><br><sub>The commit pop-up: every lead in Commit today with its window, seller, team lead and status now.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-overdue.jpg"><img src="../assets/screens/bu1-view-overdue.jpg" alt="The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads."></a><br><sub>The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads.</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-team-lead.jpg"><img src="../assets/screens/bu1-view-team-lead.jpg" alt="Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive."></a><br><sub>Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-seller.jpg"><img src="../assets/screens/bu1-view-seller.jpg" alt="Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds."></a><br><sub>Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds.</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-leaderboard.jpg"><img src="../assets/screens/bu1-view-leaderboard.jpg" alt="Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below."></a><br><sub>Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-month-on-month.jpg"><img src="../assets/screens/bu1-view-month-on-month.jpg" alt="Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan."></a><br><sub>Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/team-view-month-compare.jpg"><img src="../assets/screens/team-view-month-compare.jpg" alt="This month against the same days last month, then whether the pipeline is enough: what the team needs every working day at each stage, and where each seller's funnel breaks."></a><br><sub>This month against the same days last month, then whether the pipeline is enough: what the team needs every working day at each stage, and where each seller's funnel breaks.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/team-view-manager-teams.jpg"><img src="../assets/screens/team-view-manager-teams.jpg" alt="A manager's first question: which team needs me. Every team lead's funnel against the thresholds, and whether the destination will hit target."></a><br><sub>A manager's first question: which team needs me. Every team lead's funnel against the thresholds, and whether the destination will hit target.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-will-we-hit-target.jpg"><img src="../assets/screens/team-view-will-we-hit-target.jpg" alt="Will the team hit target: the pace bar, what the team needs from each stage every working day, and where each seller's funnel breaks."></a><br><sub>Will the team hit target: the pace bar, what the team needs from each stage every working day, and where each seller's funnel breaks.</sub></td>
@@ -118,6 +110,19 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../assets/screens/unified-leaderboard.jpg"><img src="../assets/screens/unified-leaderboard.jpg" alt="A leaderboard in tenure leagues, so a new seller is ranked against other new sellers."></a><br><sub>A leaderboard in tenure leagues, so a new seller is ranked against other new sellers.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-manager.jpg"><img src="../assets/screens/bu1-view-manager.jpg" alt="Manager tab: the month's flags as boxes, then team leads worst to best with where each stands against target, today's plan with Plan in sync, and incentive."></a><br><sub>Manager tab: the month's flags as boxes, then team leads worst to best with where each stands against target, today's plan with Plan in sync, and incentive.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-commit-popup.jpg"><img src="../assets/screens/bu1-view-commit-popup.jpg" alt="The commit pop-up: every lead in Commit today with its window, seller, team lead and status now."></a><br><sub>The commit pop-up: every lead in Commit today with its window, seller, team lead and status now.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-overdue.jpg"><img src="../assets/screens/bu1-view-overdue.jpg" alt="The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads."></a><br><sub>The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-team-lead.jpg"><img src="../assets/screens/bu1-view-team-lead.jpg" alt="Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive."></a><br><sub>Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-seller.jpg"><img src="../assets/screens/bu1-view-seller.jpg" alt="Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds."></a><br><sub>Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-leaderboard.jpg"><img src="../assets/screens/bu1-view-leaderboard.jpg" alt="Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below."></a><br><sub>Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-month-on-month.jpg"><img src="../assets/screens/bu1-view-month-on-month.jpg" alt="Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan."></a><br><sub>Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan.</sub></td>
 </tr>
 </table>
 

@@ -15,6 +15,10 @@ The obvious fix was a chatbot on top of the database. I didn't want that. A mode
 
 The leaders already used Claude at work. That changed the question. Could their own Claude do the thinking, while every number it used came from a dashboard's own data and rules? And could I see every question and answer, so I could correct the system instead of guessing how it was used?
 
+## Where it came from
+
+Background research before a line of code. Zepto Tech's post "How Zepto Enables Seamless Shopping through AI" (on their TechXPress blog), about putting a company's own services inside an AI assistant through MCP, is what made me want to build one for our leaders. I read it alongside research on MCP architectures and on how to stop an assistant from making things up, and two of its ideas carried straight over: check the person's context before answering (our first step on every question), and show data as it is instead of having the AI retype it. The rest came from watching how our leaders actually ask questions, and from every answer they marked wrong.
+
 ## What it does
 
 ### Ask a question in your own Claude
