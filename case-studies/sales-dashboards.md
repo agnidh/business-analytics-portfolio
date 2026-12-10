@@ -40,9 +40,9 @@ The numbers that did exist disagreed. A seller's discount on one screen was not 
 
 ### Money and incentive
 
-- **Incentive pop-up**: per seller, the qualifying bookings (BU1) or land value (BU2), the slab or band reached, any deduction and its basis, and the net amount. Below it, the next two slabs: how many more bookings each needs and what it would pay. Team and destination pop-ups list every seller's line. In a closed month the forward prompts disappear and the pop-up shows what was earned. How the payout itself is computed, checked and paid is in [Sales incentives and recognition](sales-incentives.md).
+- **Incentive**: each seller row carries the incentive earned so far, with a pop-up of slabs; how it works is in [Sales incentives](sales-incentives.md).
 - **Discount and margin**: discount measured on the itinerary version the seller actually sold, weighted by deal size. BU1 shows discount for Thailand and land margin for Maldives and Mauritius, because those are what its incentive deducts on. BU2 and BU3 show total margin.
-- **Founder's Review button**: for admins and leadership, one click fills the approved Founder's Review workbook (waterfall and funnel, by destination, for recent weeks, month to date, the same point last month and the last four months) with data through any day they choose. BU3 has its own version. The export itself is described in [Leadership view](leadership-views.md).
+- **Founder's Review button**: one click fills the founders' workbook from this dashboard's numbers; described in [Leadership and Business views](leadership-views.md).
 
 ### Long haul (BU3)
 
@@ -93,19 +93,15 @@ BU3 was built from the long-haul business head's own spreadsheet, so it opens on
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-incentive-popup.jpg"><img src="../assets/screens/bu1-incentive-popup.jpg" alt="A seller's incentive pop-up: qualifying bookings, the slab reached, the discount deduction and what the next two slabs would need and pay."></a><br><sub>A seller's incentive pop-up: qualifying bookings, the slab reached, the discount deduction and what the next two slabs would need and pay.</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-commit-breakdown.jpg"><img src="../assets/screens/bu1-commit-breakdown.jpg" alt="Today's commit for a country, frozen for the day and split into today's, spillover and working-hour commits, with what is still in Commit and what dropped out."></a><br><sub>Today's commit for a country, frozen for the day and split into today's, spillover and working-hour commits, with what is still in Commit and what dropped out.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-commit-deals.jpg"><img src="../assets/screens/bu1-commit-deals.jpg" alt="One level down from the commit breakdown: the deals that dropped out of Commit today, each with its seller, current status and lost reason."></a><br><sub>One level down from the commit breakdown: the deals that dropped out of Commit today, each with its seller, current status and lost reason.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-deep-dive-flags.jpg"><img src="../assets/screens/bu1-deep-dive-flags.jpg" alt="Deep Dive for one seller with a follow-up flag opened to the leads stuck in customisation for more than three days."></a><br><sub>Deep Dive for one seller with a follow-up flag opened to the leads stuck in customisation for more than three days.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-funnel-tiles.jpg"><img src="../assets/screens/bu1-funnel-tiles.jpg" alt="Funnel tiles per country from first response to booked, each stage coloured with a health bar against its benchmark and a drill into team leads."></a><br><sub>Funnel tiles per country from first response to booked, each stage coloured with a health bar against its benchmark and a drill into team leads.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/bu2-dashboard-overall-drill.jpg"><img src="../assets/screens/bu2-dashboard-overall-drill.jpg" alt="The BU2 dashboard in revenue terms: run rate, deficit against pace, commit, achievement, discount, overall margin and average order value down to each seller."></a><br><sub>The BU2 dashboard in revenue terms: run rate, deficit against pace, commit, achievement, discount, overall margin and average order value down to each seller.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../assets/screens/bu2-dashboard-incentive.jpg"><img src="../assets/screens/bu2-dashboard-incentive.jpg" alt="A BU2 seller's incentive pop-up: land package sold, the achievement band reached and how much more revenue steps up to the next band."></a><br><sub>A BU2 seller's incentive pop-up: land package sold, the achievement band reached and how much more revenue steps up to the next band.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/bu2-dashboard-overall-drill.jpg"><img src="../assets/screens/bu2-dashboard-overall-drill.jpg" alt="The BU2 dashboard in revenue terms: run rate, deficit against pace, commit, achievement, discount, overall margin and average order value down to each seller."></a><br><sub>The BU2 dashboard in revenue terms: run rate, deficit against pace, commit, achievement, discount, overall margin and average order value down to each seller.</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/bu3-dashboard-overall.jpg"><img src="../assets/screens/bu3-dashboard-overall.jpg" alt="The BU3 long-haul dashboard's Overall View, counted by destination, with one team opened to its sellers."></a><br><sub>The BU3 long-haul dashboard's Overall View, counted by destination, with one team opened to its sellers.</sub></td>
 </tr>
 <tr>

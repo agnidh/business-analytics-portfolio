@@ -1,8 +1,11 @@
-# Sales incentives and recognition
+# Sales incentives
 
 The monthly incentive run for every seller and team lead in the three business units, from the scheme rules to the payroll file, with the dashboard views that show each seller where they stand and the quarterly sales awards.
 
 `Status: Live, run every month since mid-2026` · `Users: business heads, CBO, HR (payroll), sellers and team leads through the dashboards` · `Stack: Python (pandas, openpyxl), Postgres, the sales dashboards' pipeline, Google Sheets and Drive APIs, Excel`
+
+![A seller's incentive pop-up: qualifying bookings, the slab reached, the discount deduction and what the next two slabs would need and pay.](../assets/screens/bu1-incentive-popup.jpg)
+*Demo data: names are invented and every number is randomised. Layout, features and logic are real.*
 
 ## The problem
 
@@ -17,7 +20,7 @@ The pieces don't line up on their own. The CRM records who owns a deal, but a co
 ### Show each seller where they stand
 
 - **Incentive column and pop-up**: on the [BU sales dashboards](sales-dashboards.md), each seller row carries the incentive earned so far. The pop-up shows the qualifying bookings or land value, the slab or band reached, any deduction and its basis, the net amount, and the next two slabs with what each needs and what it pays. Team and destination pop-ups list every seller's line. In a closed month the forward prompts disappear and the pop-up shows what was earned.
-- **Ladders on the role views**: the BU1 view shows each team lead the bookings still needed per day for each team incentive tier, and each seller their slabs with what the next one needs. The Simple Sales view shows a seller's incentive at three levels of achievement and what each needs per day at every funnel stage. Both are in [Role-based sales views](command-views.md).
+- **Ladders on the role views**: the BU1 command centre shows each team lead the bookings still needed per day for each team incentive tier, and each seller their slabs with what the next one needs. The Seller dashboard shows a seller's incentive at three levels of achievement and what each needs per day at every funnel stage. Both are in [Sales dashboards by role](command-views.md).
 - **Run rate to the next slab**: on the [weekly review tools](weekly-review.md), clicking the required run rate shows the pace needed for the next slab and the one above. Discount and margin cells turn red at the thresholds the deduction uses, so red on the review means a deduction on the payout.
 - **Leaderboard for leadership**: one flat table of every BU1 seller with qualifying bookings, next slab, total and net incentive. It sits behind sign-in and its link appears only for leadership.
 - **Who sees amounts**: a seller sees their own incentive in full; other sellers' amounts never reach their browser.
@@ -59,6 +62,17 @@ The pieces don't line up on their own. The CRM records who owns a deal, but a co
 - **Top three per award, for the CBO to choose**: from the second round, each award lists its top three with the numbers behind them and a tick box for the CBO's pick. Only people on the current roster can win. Anyone below target in any month of the quarter is not listed, so an award shows fewer than three rather than a filler. Past winners are flagged.
 - **Fair comparisons**: the achievement award ranks on achievement, not absolute revenue, so it doesn't turn into an award for the biggest destination. Rate awards need a minimum lead volume in every month. The team award is scored on the destination, because team-lead teams change mid-quarter. The margin award carries each seller's premium over their destination's average beside the plain ranking.
 - **What goes out**: a workbook with every candidate and parameter, a short deck the CBO presents, an announcement sheet, and drawn illustrations for each award.
+
+
+### In pictures
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="../assets/screens/bu2-dashboard-incentive.jpg"><img src="../assets/screens/bu2-dashboard-incentive.jpg" alt="A BU2 seller's incentive pop-up: land package sold, the achievement band reached and how much more revenue steps up to the next band."></a><br><sub>A BU2 seller's incentive pop-up: land package sold, the achievement band reached and how much more revenue steps up to the next band.</sub></td>
+</tr>
+</table>
+
+*Demo data: names are invented and every number is randomised. Layout, features and logic are real.*
 
 ## How it works
 

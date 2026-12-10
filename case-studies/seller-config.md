@@ -1,4 +1,4 @@
-# Seller Config
+# Seller Config: maker-checker for lead capacity
 
 A request-and-approval tool where team leads and managers switch sellers on and off for lead allocation, change daily lead counts and hand out extra leads, with every approved change written straight to the lead allocator.
 

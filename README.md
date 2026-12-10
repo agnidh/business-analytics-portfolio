@@ -30,8 +30,8 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 <td width="50%" valign="top"><a href="case-studies/weekly-review.md"><img src="assets/cards/review-commit-drill.jpg" alt="Weekly review tools"></a><br><b><a href="case-studies/weekly-review.md">Weekly review tools</a></b><br>The weekly seller review: each seller's numbers prepared, today's plan, sales hygiene and structured audits of recorded calls.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/sales-incentives.md"><img src="assets/cards/bu1-incentive-popup.jpg" alt="Incentives"></a><br><b><a href="case-studies/sales-incentives.md">Incentives</a></b><br>The monthly incentive run for every seller and team lead in three business units, from the scheme rules to payroll.</td>
-<td width="50%" valign="top"><a href="case-studies/lead-allocation.md"><img src="assets/cards/lead-allocation-funnel.jpg" alt="Lead allocation"></a><br><b><a href="case-studies/lead-allocation.md">Lead allocation</a></b><br>Where every new lead went, day by day, against what each destination asked for.</td>
+<td width="50%" valign="top"><a href="case-studies/sales-incentives.md"><img src="assets/cards/bu1-incentive-popup.jpg" alt="Sales incentives"></a><br><b><a href="case-studies/sales-incentives.md">Sales incentives</a></b><br>The monthly incentive run for every seller and team lead in three business units, from the scheme rules to payroll.</td>
+<td width="50%" valign="top"><a href="case-studies/lead-allocation.md"><img src="assets/cards/lead-allocation-funnel.jpg" alt="Lead allocation dashboard"></a><br><b><a href="case-studies/lead-allocation.md">Lead allocation dashboard</a></b><br>Where every new lead went, day by day, against what each destination asked for.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="case-studies/seller-config.md"><img src="assets/cards/sc-approvals.jpg" alt="Seller Config: maker-checker for lead capacity"></a><br><b><a href="case-studies/seller-config.md">Seller Config: maker-checker for lead capacity</a></b><br>Team leads request who gets leads and how many, managers approve, and approved changes reach the allocator before the morning run.</td>
@@ -43,7 +43,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/leadership-views.md"><img src="assets/cards/leadership-business-months.jpg" alt="Leadership, Business and NPS views"></a><br><b><a href="case-studies/leadership-views.md">Leadership, Business and NPS views</a></b><br>What each business head presents to the founders: the month against target, leads to bookings and margin by destination, plus margins month on month and post-trip feedback.</td>
+<td width="50%" valign="top"><a href="case-studies/leadership-views.md"><img src="assets/cards/leadership-business-months.jpg" alt="Leadership and Business views"></a><br><b><a href="case-studies/leadership-views.md">Leadership and Business views</a></b><br>What each business head presents to the founders: the month against target, leads to bookings and margin by destination, plus margins month on month and post-trip feedback.</td>
 <td width="50%" valign="top"><a href="case-studies/planning-and-reviews.md"><img src="assets/cards/diagram-planning.jpg" alt="Planning and monthly reviews"></a><br><b><a href="case-studies/planning-and-reviews.md">Planning and monthly reviews</a></b><br>An annual plan model leaders can argue with, and a review deck that rebuilds itself without overwriting edits.</td>
 </tr>
 </table>
@@ -70,7 +70,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="case-studies/ai-workbench.md"><img src="assets/cards/diagram-ai-workbench.jpg" alt="My Claude and MCP workbench"></a><br><b><a href="case-studies/ai-workbench.md">My Claude and MCP workbench</a></b><br>Read-only connections to every data source, an operating manual and review agents, with guardrails.</td>
-<td width="50%" valign="top"><a href="case-studies/crm-product.md"><img src="assets/cards/crm-mockup-call-list.jpg" alt="In-house sales CRM: from my mockups"></a><br><b><a href="case-studies/crm-product.md">In-house sales CRM: from my mockups</a></b><br>My dialer and seller-workbench mockups became the seed of the CRM tech built; I ran its rollout.</td>
+<td width="50%" valign="top"><a href="case-studies/crm-product.md"><img src="assets/cards/crm-mockup-call-list.jpg" alt="In-house sales CRM: from my mockups to a live CRM"></a><br><b><a href="case-studies/crm-product.md">In-house sales CRM: from my mockups to a live CRM</a></b><br>My dialer and seller-workbench mockups became the seed of the CRM tech built; I ran its rollout.</td>
 </tr>
 </table>
 
@@ -79,7 +79,7 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 <table>
 <tr>
 <td width="33%" valign="top"><a href="case-studies/research.md"><img src="assets/cards/diagram-research.jpg" alt="Research studies"></a><br><b><a href="case-studies/research.md">Research studies</a></b><br>Sales time, calling, leads and lost reasons, challenged before anyone saw a slide.</td>
-<td width="33%" valign="top"><b><a href="case-studies/sales-operations.md">Sales operations</a></b><br>Training, pre-sales, pilots and the working rules team leads and sellers follow.</td>
+<td width="33%" valign="top"><a href="case-studies/sales-operations.md"><img src="assets/cards/diagram-sales-ops.jpg" alt="Sales operations"></a><br><b><a href="case-studies/sales-operations.md">Sales operations</a></b><br>Training, pre-sales, pilots and the working rules team leads and sellers follow.</td>
 <td width="33%" valign="top"><a href="case-studies/analytics-operations.md"><img src="assets/cards/diagram-operations-loop.jpg" alt="Running the analytics function"></a><br><b><a href="case-studies/analytics-operations.md">Running the analytics function</a></b><br>Intake, priorities, monthly rollovers, access, deploys and a knowledge base of traps.</td>
 </tr>
 </table>

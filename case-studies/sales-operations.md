@@ -1,8 +1,11 @@
-# Sales operations and growth
+# Sales operations
 
 The operating side of my work at a couples-travel startup, away from the dashboards: how new sellers are trained, how new trip offerings were piloted, how the catalogue sellers build itineraries from is kept correct, how a pre-sales calling team was set up and later handed over to AI calling, and the working rules team leads and sellers follow.
 
 `Status: growth vertical, reporting to the CEO, April to November 2025; sales operations, reporting to the CBO, since December 2025` · `Users: sellers, team leads, managers, business heads, the training and quality team, supply, operations` · `Stack: Google Docs, Sheets and Forms; team chat groups; the in-house itinerary builder and CRM; Freshworks CRM; Loom; an LLM prompt for catalogue copy; SQL for lead lists`
+
+![The operating side of sales: training, pilots, the catalogue, pre-sales and AI calling, and the working rules.](../assets/screens/diagram-sales-ops.jpg)
+*Diagram of how it works.*
 
 ## The problem
 

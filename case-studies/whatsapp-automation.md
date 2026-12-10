@@ -1,4 +1,4 @@
-# WhatsApp automation on DoubleTick
+# WhatsApp bots I designed
 
 The WhatsApp bot flows I designed for the company's sales, operations and support numbers, the templates and integrations behind them, and the tooling I use to set up the sales team's accounts, read every bot, and find and fix what breaks.
 
@@ -58,12 +58,6 @@ That last part was harder than it sounds. I designed the flows: the journeys, wh
 - A vendor's voice bot makes the first call on new enquiries, within minutes during the day. Its call plan depends on the lead's score and arrival time: a low-score lead gets several tries in set time slots and usually reaches a seller only once it qualifies, while a higher-score lead gets one call and then goes to a seller whatever happens. It confirms the destination and party size and asks when the travel expert should call.
 - When it can't get through, a WhatsApp template invites the customer to share their availability in a form, and that form flows back into the lead through the correction-form bot.
 - I didn't build it. I read its rules from its own call and enrolment records rather than from a specification, and I made the dashboards' first-call clocks leave out the call tasks it closes, so sellers are not timed against the bot.
-
-### Accounts from the roster
-
-- **Plan, dry run, apply, verify**: a script matches the month's roster to DoubleTick's member list by phone and writes a plan and a review workbook. The runner applies it in phases (corrections, team leads, sellers, calling licences), asks for an explicit go before writing, logs every call, and checks the live team member by member afterwards.
-- **Follow-on tools**: a batch adder for training batches, a role migration that moved every sales account to a new seller role by walking the reporting chain, a fix for joiners created outside the scripts with the wrong channel role, and a monthly mapping of every seller to that month's team lead.
-- The full story, with the identity traps, is in the [adoption case study](channel-adoption.md).
 
 ### Reading and managing bots through the MCP
 

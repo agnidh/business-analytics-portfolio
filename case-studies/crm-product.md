@@ -1,4 +1,4 @@
-# In-house sales CRM: from dialer mockups to a live CRM
+# In-house sales CRM: from my mockups to a live CRM
 
 The in-house CRM that every seller, team lead and manager now works in, grown from my mockups for a dialer inside the itinerary builder: tech built it, and I designed the first screens, specified and tested it, rolled it out and moved our dashboards onto it.
 

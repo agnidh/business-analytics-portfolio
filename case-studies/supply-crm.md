@@ -1,4 +1,4 @@
-# 30 Sundays Supply CRM
+# Supply CRM: web and phone app
 
 A full CRM, on the web and as an installable phone app, that lets a business head in India run a hotel-contracting manager working on the ground in Vietnam: one pipeline, one task list, one record of every visit, offer and follow-up, with our own sales and guest-feedback data on every hotel.
 

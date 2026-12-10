@@ -1,4 +1,4 @@
-# How I run analytics with Claude
+# My Claude and MCP workbench
 
 The working setup behind the rest of this portfolio: Claude Code connected to our data systems through MCP, starting every session from a written operating manual, a numbered log of traps and a set of standing rules, so that one analyst can build and run tools for the whole sales and supply organisation.
 
@@ -58,11 +58,6 @@ So the question was never "can Claude write SQL". It was three narrower ones. Ho
 - **An audit brief for a second coding agent**: I wrote a brief for Codex to click through every tab, drill and export of the Supply dashboard and report anything broken, inconsistent or misleading, without changing anything.
 - **Live checks after every deploy**: local launch configurations for testing, and a built-in browser where I have signed in once per site, so each change is checked on the live page, as a business head would see it, before I call it done.
 - **Fix it everywhere**: when a check turns up a wrong number, it is fixed at the source in every dashboard that carries it, then reported with an example.
-
-### Stay recoverable
-
-- **Every edit is its own commit**, pushed straight away, and parallel sessions commit by path so one never sweeps up another's half-finished files.
-- **A full private archive**: the workspace, the repositories and every Claude session transcript (with subagents and tool results), dated and read back after each refresh, plus a runbook for moving to a new machine. More on this in [Running the analytics function](analytics-operations.md).
 
 ### Turn it outward
 

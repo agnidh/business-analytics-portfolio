@@ -1,4 +1,4 @@
-# Ask Dory
+# Ask Dory: an MCP server for Claude
 
 Ask Dory is an MCP server that lets the CBO and the business heads ask business questions in their own Claude and get answers built from the same numbers and rules as our dashboards.
 
@@ -14,8 +14,6 @@ By November 2026 the leadership team had a lot of dashboards. Each had its own s
 The obvious fix was a chatbot on top of the database. I didn't want that. A model writing its own SQL would skip the business rules the dashboards already encode: what counts as a booking, which date a sale belongs to, that hotels have a negative rate and not an NPS. It would give a different number from the dashboard the leader had looked at that morning, and nobody would know which one to trust. It would also put an AI bill on our side for every question.
 
 The leaders already used Claude at work. That changed the question. Could their own Claude do the thinking, while every number it used came from a dashboard's own data and rules? And could I see every question and answer, so I could correct the system instead of guessing how it was used?
-
-## Where it came from
 
 A business problem first. The business heads and the CBO ran their part of the company from the dashboards, but every question the dashboards did not already answer came back to me, because they had no way to reach the data behind them. Pointing an AI assistant at that data was not enough. Our numbers only make sense with their definitions: what counts as a booking, which date a sale belongs to, what "negative" means on a hotel, which seller a deal is credited to. With no glossary of those terms, an assistant given a folder of data jumbles them and answers confidently and wrongly. So the job was to give leaders their own way to ask, with our definitions and rules built in, reading the same numbers the dashboards show.
 

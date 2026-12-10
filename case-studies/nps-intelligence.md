@@ -60,9 +60,17 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 - **What it showed**: the calls reach trips the form never hears from, and they cover our own service, which the form does not ask about (it asks about hotels and tours). The two sources can tell different stories about the same trip.
 - **How it is used**: NPS stays the form's number on every surface, so it stays comparable month to month. The call is a second, named lens: "on the call", never "NPS". Each "what to fix" point gets one owner (trip manager, reservations, itinerary plan, sales promise, DMC, hotel) and an issue code inside it, both from Gemini, checked against a hand-labelled sample before the full run. It is in the monthly review and in per-hotel feedback workbooks. It is not on the dashboards yet, because the hosted pipeline would need its own service account with the same database role; that connection is with the tech team.
 
-### Elsewhere
+### The NPS view for business heads
 
-- **Leadership NPS view** (part of the [Leadership view](leadership-views.md)): for business heads and leadership, scoped to each person's business unit (BU1, BU2, BU3 are our business units, grouped by destination). Destination chips, month, week or custom dates; three tiles with a marker at the target; NPS and negative-rate graphs; splits by couple versus group trips, by supplier type (DMC or online portal) and by DMC; a Collection hotels tab for Bali and Vietnam comparing trip NPS with and without a preferred hotel; key pointer cards with the top reasons, their share and their change against the previous period; pop-ups that show where a reason concentrates. It reads the same reason labels. Its sentences are code templates, not AI.
+- **Destination chips and Month / Week / Custom periods**, in a filter bar that stays on screen.
+- **Three tiles and three trend graphs**: NPS, the share of hotel ratings marked negative, and the share of activity ratings marked negative. Each tile shows the change, a bar with a marker at the target and the gap to it.
+- **Key pointers**: one card each for the overall trip, hotels and activities. Each card has a count line, one sentence built from a fixed template (no AI writes it), and the top reasons with their share. The reasons come from the tags of the [NPS classifier](nps-intelligence.md).
+- **Pop-ups**: the hotels or activities to fix first, with their own negative rate, how concentrated a reason is ("one hotel holds most of it"), whether the hotel is already blacklisted in the hotel catalogue (marked as solved), its collection tier, and what guests wrote. Option taps are counted; typed comments are quoted.
+- **Splits**: overall, couple vs multi-pax trips, trips with or without a collection hotel, supplier type (DMC, the local ground operator; online portal; or the hotel's own voucher), and DMC. A cell on too few responses shows a dash.
+- **Collection hotels tab** (BU2): the share of hotel stays sold in the curated collection, and NPS with vs without one.
+- **Tasks**: a tracker per business unit (category, action, metric, timeline, status, outcome, mark done).
+
+### Elsewhere
 - **Ask Dory**: leaders can ask NPS questions in Claude through our own MCP tool, which reads the same data and labels.
 
 
@@ -79,6 +87,10 @@ Spreadsheets of comments did not scale, and a dashboard of counts by box would h
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../assets/screens/supply-quality-nps.jpg"><img src="../assets/screens/supply-quality-nps.jpg" alt="Quality & NPS: post-trip scores by destination, hotel and activity, each with the complaints behind it."></a><br><sub>Quality & NPS: post-trip scores by destination, hotel and activity, each with the complaints behind it.</sub></td>
+<td width="50%" valign="top"><a href="../assets/screens/leadership-nps-view.jpg"><img src="../assets/screens/leadership-nps-view.jpg" alt="The NPS view: destination and period chips, three scorecards against target, three trend graphs and the month-by-month table."></a><br><sub>The NPS view: destination and period chips, three scorecards against target, three trend graphs and the month-by-month table.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="../assets/screens/leadership-nps-hotels-popup.jpg"><img src="../assets/screens/leadership-nps-hotels-popup.jpg" alt="The hotels pop-up: which hotels draw the most negative ratings, the top reasons and how concentrated each one is, which are already solved, and what guests wrote."></a><br><sub>The hotels pop-up: which hotels draw the most negative ratings, the top reasons and how concentrated each one is, which are already solved, and what guests wrote.</sub></td>
 </tr>
 </table>
 

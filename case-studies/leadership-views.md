@@ -1,8 +1,8 @@
-# Leadership, Business and NPS views
+# Leadership and Business views
 
-A live, signed-in site for the founders, the CBO (chief business officer) and the business heads. Its Business view is what a head presents every week: the month against target, leads, conversion and margin for their business unit, drilled down to the team lead and the seller. Around it sit the Leadership page, with every destination against target and margins month on month, and an NPS view of what guests said after the trip.
+A live, signed-in site for the founders, the CBO (chief business officer) and the business heads. Its Business view is what each business head presents to the founders: the month against target, leads, conversion and margin for their business unit, drilled down to the team lead and the seller. Around it sits the Leadership page, with every destination against target and margins month on month. Post-trip feedback on the same site is covered in [NPS intelligence](nps-intelligence.md).
 
-`Status: Live since August 2026 (Business and NPS views live since November 2026)` · `Users: founders, CBO, business heads, BU managers, finance head` · `Stack: Python on Vercel, Postgres, BigQuery mirror, Neon, HTML/JS`
+`Status: Live since August 2026 (Business view live since November 2026)` · `Users: founders, CBO, business heads, BU managers, finance head` · `Stack: Python on Vercel, Postgres, BigQuery mirror, Neon, HTML/JS`
 
 ![The Business view a head presents: leads, target, bookings, revenue, conversion and margin by destination, this month to date beside the same days last month and the four months before.](../assets/screens/leadership-business-months.jpg)
 *Demo data: names are invented and every number is randomised. Layout, features and logic are real.*
@@ -47,16 +47,6 @@ There was a second, recurring cost. The founders review each business unit from 
 - **Colour against the column to the right**, with counts left uncoloured and response times inverted.
 - **Update data** forces a fresh computation. A "Live · generated" stamp turns amber when the numbers are old, and each section shows when it was built.
 
-### See what customers say (the NPS view)
-
-- **Destination chips and Month / Week / Custom periods**, in a filter bar that stays on screen.
-- **Three tiles and three trend graphs**: NPS, the share of hotel ratings marked negative, and the share of activity ratings marked negative. Each tile shows the change, a bar with a marker at the target and the gap to it.
-- **Key pointers**: one card each for the overall trip, hotels and activities. Each card has a count line, one sentence built from a fixed template (no AI writes it), and the top reasons with their share. The reasons come from the tags of the [NPS classifier](nps-intelligence.md).
-- **Pop-ups**: the hotels or activities to fix first, with their own negative rate, how concentrated a reason is ("one hotel holds most of it"), whether the hotel is already blacklisted in the hotel catalogue (marked as solved), its collection tier, and what guests wrote. Option taps are counted; typed comments are quoted.
-- **Splits**: overall, couple vs multi-pax trips, trips with or without a collection hotel, supplier type (DMC, the local ground operator; online portal; or the hotel's own voucher), and DMC. A cell on too few responses shows a dash.
-- **Collection hotels tab** (BU2): the share of hotel stays sold in the curated collection, and NPS with vs without one.
-- **Tasks**: a tracker per business unit (category, action, metric, timeline, status, outcome, mark done).
-
 ### Keep the meeting's memory
 
 - **Notes per section**: "Key pointers" and "Support required" on the Business view, "Notes and next actions" on the NPS view, shared by everyone who sees that business unit. A new month starts blank.
@@ -86,10 +76,6 @@ There was a second, recurring cost. The founders review each business unit from 
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../assets/screens/leadership-business-bu3-custom.jpg"><img src="../assets/screens/leadership-business-bu3-custom.jpg" alt="A custom date range shown next to month to date for the long-haul business unit."></a><br><sub>A custom date range shown next to month to date for the long-haul business unit.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/leadership-nps-view.jpg"><img src="../assets/screens/leadership-nps-view.jpg" alt="The NPS view: destination and period chips, three scorecards against target, three trend graphs and the month-by-month table."></a><br><sub>The NPS view: destination and period chips, three scorecards against target, three trend graphs and the month-by-month table.</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="../assets/screens/leadership-nps-hotels-popup.jpg"><img src="../assets/screens/leadership-nps-hotels-popup.jpg" alt="The hotels pop-up: which hotels draw the most negative ratings, the top reasons and how concentrated each one is, which are already solved, and what guests wrote."></a><br><sub>The hotels pop-up: which hotels draw the most negative ratings, the top reasons and how concentrated each one is, which are already solved, and what guests wrote.</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/leadership-revenue-months.jpg"><img src="../assets/screens/leadership-revenue-months.jpg" alt="Revenue target achievement by destination for the running month and three earlier months, each with a month-to-date block cut to the same day."></a><br><sub>Revenue target achievement by destination for the running month and three earlier months, each with a month-to-date block cut to the same day.</sub></td>
 </tr>
 <tr>

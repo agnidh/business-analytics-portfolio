@@ -1,4 +1,4 @@
-# Weekly seller review tools
+# Weekly review tools
 
 Two review tools, one for BU1 and one for BU2, that a business head and the team leads use to run the weekly seller review: the numbers prepared per seller, today's plan, sales hygiene, and a structured audit of the seller's calls.
 

@@ -2,9 +2,9 @@
 
 The dashboards each role in sales opens first thing every working day. A team lead sees whether the team will hit target and the stage where its funnel breaks. A seller sees what they will earn at each slab and what each slab needs today. A manager sees which team needs them and who can take more leads. Around them sit the BU1 command centre on live data, tickets that tell a team lead where to step in, and a unified dashboard across the three business units. They were designed from calling leads myself, shadowing team leads and business heads in each unit, time-and-motion studies on the sales floor and a research review of how sales dashboards are built and read.
 
-`Status: Team lead, Seller and Manager dashboards live since December 2026 · BU1 command centre live since October 2026 · Intervention view experimental since December 2026 · Unified Sales view in preview · Master view folded into the Leadership view` · `Users: business heads, managers, team leads, sellers, CBO` · `Stack: Python on Vercel, Postgres, Neon, HTML/JS, statsmodels`
+`Status: Team lead, Seller and Manager dashboards live since December 2026 · BU1 command centre live since October 2026 · Intervention view experimental since December 2026 · Unified Sales view in preview` · `Users: business heads, managers, team leads, sellers, CBO` · `Stack: Python on Vercel, Postgres, Neon, HTML/JS, statsmodels`
 
-![A team lead's morning: will the team hit target, where the funnel breaks against company thresholds, and every seller's stage rates, first-call and itinerary times.](../assets/screens/team-view-funnel.jpg)
+![This month against the same days last month, then whether the pipeline is enough: what the team needs every working day at each stage, and where each seller's funnel breaks.](../assets/screens/team-view-month-compare.jpg)
 *Demo data: names are invented and every number is randomised. Layout, features and logic are real.*
 
 ## The problem
@@ -71,57 +71,51 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 - **Leaderboard**: tenure leagues instead of one company board, a winners band instead of a podium, conversion sorted by a conservative lower bound so a lucky small base cannot top it, and input measures kept off public ranking.
 - **Filter bar on every page**: Day, Week or Month, compare with one to four earlier periods, tenure.
 
-### Master view (plan)
-
-- **Data-point sheet**: the CBO ticked each candidate data point as main view, collapsible or out, in a Google Sheet. No row was allowed that another row or a filter already gives.
-- **What got built**: two new sections on the Leadership page (Leads and Funnel), with the Day / Week / Month bar and compare columns. The rest of the "one link" idea moved into the Unified Sales view.
-
 
 ### In pictures
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="../assets/screens/team-view-month-compare.jpg"><img src="../assets/screens/team-view-month-compare.jpg" alt="This month against the same days last month, then whether the pipeline is enough: what the team needs every working day at each stage, and where each seller's funnel breaks."></a><br><sub>This month against the same days last month, then whether the pipeline is enough: what the team needs every working day at each stage, and where each seller's funnel breaks.</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-manager-teams.jpg"><img src="../assets/screens/team-view-manager-teams.jpg" alt="A manager's first question: which team needs me. Every team lead's funnel against the thresholds, and whether the destination will hit target."></a><br><sub>A manager's first question: which team needs me. Every team lead's funnel against the thresholds, and whether the destination will hit target.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-will-we-hit-target.jpg"><img src="../assets/screens/team-view-will-we-hit-target.jpg" alt="Will the team hit target: the pace bar, what the team needs from each stage every working day, and where each seller's funnel breaks."></a><br><sub>Will the team hit target: the pace bar, what the team needs from each stage every working day, and where each seller's funnel breaks.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-who-has-time.jpg"><img src="../assets/screens/team-view-who-has-time.jpg" alt="Who can take more leads today: free task slots by team, one team opened to its sellers, with customers waiting and productive time beside them."></a><br><sub>Who can take more leads today: free task slots by team, one team opened to its sellers, with customers waiting and productive time beside them.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-who-has-time-clock.jpg"><img src="../assets/screens/team-view-who-has-time-clock.jpg" alt="Who can take more leads today, worked out from each seller's own task load, with one seller's day opened as a clock."></a><br><sub>Who can take more leads today, worked out from each seller's own task load, with one seller's day opened as a clock.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-where-to-act.jpg"><img src="../assets/screens/team-view-where-to-act.jpg" alt="Where to act: each kind of problem mapped to the place it is fixed."></a><br><sub>Where to act: each kind of problem mapped to the place it is fixed.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/team-view-seller-page.jpg"><img src="../assets/screens/team-view-seller-page.jpg" alt="The seller page: what I earn now and at each step up, and what it takes every working day to get there."></a><br><sub>The seller page: what I earn now and at each step up, and what it takes every working day to get there.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/intervention-tickets-team-lead.jpg"><img src="../assets/screens/intervention-tickets-team-lead.jpg" alt="Tickets filtered to one team lead: open, taken, past the deadline and done, where the time limits come from, and what each kind of ticket asks the owner to do."></a><br><sub>Tickets filtered to one team lead: open, taken, past the deadline and done, where the time limits come from, and what each kind of ticket asks the owner to do.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/intervention-issues.jpg"><img src="../assets/screens/intervention-issues.jpg" alt="Issues without a deadline for the team lead's plan, by reason and by team, for one destination."></a><br><sub>Issues without a deadline for the team lead's plan, by reason and by team, for one destination.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/intervention-customer-asks-open.jpg"><img src="../assets/screens/intervention-customer-asks-open.jpg" alt="What customers ask, sorted into the categories Ops uses, with one category opened to its subcategories and an honest check on the sorting."></a><br><sub>What customers ask, sorted into the categories Ops uses, with one category opened to its subcategories and an honest check on the sorting.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/intervention-destination-change.jpg"><img src="../assets/screens/intervention-destination-change.jpg" alt="Raising a destination change on screen, not submitted, with the receiving destinations' queue below."></a><br><sub>Raising a destination change on screen, not submitted, with the receiving destinations' queue below.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/unified-manager-worklist-leads.jpg"><img src="../assets/screens/unified-manager-worklist-leads.jpg" alt="A manager clicks a worklist number and sees the leads behind it, seller by seller."></a><br><sub>A manager clicks a worklist number and sees the leads behind it, seller by seller.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/unified-team-lead-tenure.jpg"><img src="../assets/screens/unified-team-lead-tenure.jpg" alt="The team lead page filtered to tenured sellers: worklist, month standings and the filter bar shared by every page."></a><br><sub>The team lead page filtered to tenured sellers: worklist, month standings and the filter bar shared by every page.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/unified-business-head.jpg"><img src="../assets/screens/unified-business-head.jpg" alt="The unified sales view for a business head: every business unit and destination against target on one page."></a><br><sub>The unified sales view for a business head: every business unit and destination against target on one page.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/unified-leaderboard.jpg"><img src="../assets/screens/unified-leaderboard.jpg" alt="A leaderboard in tenure leagues, so a new seller is ranked against other new sellers."></a><br><sub>A leaderboard in tenure leagues, so a new seller is ranked against other new sellers.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-manager.jpg"><img src="../assets/screens/bu1-view-manager.jpg" alt="Manager tab: the month's flags as boxes, then team leads worst to best with where each stands against target, today's plan with Plan in sync, and incentive."></a><br><sub>Manager tab: the month's flags as boxes, then team leads worst to best with where each stands against target, today's plan with Plan in sync, and incentive.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-commit-popup.jpg"><img src="../assets/screens/bu1-view-commit-popup.jpg" alt="The commit pop-up: every lead in Commit today with its window, seller, team lead and status now."></a><br><sub>The commit pop-up: every lead in Commit today with its window, seller, team lead and status now.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-overdue.jpg"><img src="../assets/screens/bu1-view-overdue.jpg" alt="The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads."></a><br><sub>The Overdue in Sent flag opened to the sellers behind it, each count opening that seller's leads.</sub></td>
-</tr>
-<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-team-lead.jpg"><img src="../assets/screens/bu1-view-team-lead.jpg" alt="Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive."></a><br><sub>Team lead tab: pick a team lead and see their flags and every seller's target, pace, commit, Plan in sync and incentive.</sub></td>
-<td width="50%" valign="top"><a href="../assets/screens/bu1-view-seller.jpg"><img src="../assets/screens/bu1-view-seller.jpg" alt="Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds."></a><br><sub>Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds.</sub></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="../assets/screens/bu1-view-seller.jpg"><img src="../assets/screens/bu1-view-seller.jpg" alt="Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds."></a><br><sub>Seller tab: where I stand against target, my incentive slabs with what each still needs, and my input metrics against their thresholds.</sub></td>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-leaderboard.jpg"><img src="../assets/screens/bu1-view-leaderboard.jpg" alt="Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below."></a><br><sub>Leaderboard: team leads scored on target against achievement, input habits and the share of sellers on pace, with title holders below.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../assets/screens/bu1-view-month-on-month.jpg"><img src="../assets/screens/bu1-view-month-on-month.jpg" alt="Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan."></a><br><sub>Seller performance month on month for business heads: each seller's stage over past months, who is moving this month and what it takes to stay out of the performance plan.</sub></td>
 </tr>
 </table>
@@ -132,9 +126,9 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 
 **Data.** Every view reads the same engines as the sales dashboards: the CRM's stage log and task log, the leads table, the itinerary builder, the Ozonetel and Callyzer call logs, DoubleTick messages and calls, the monthly roster and targets, and the canonical bookings table. Country totals on the BU1 view use the Leadership view's bookings count, with team rows on the roster and a line for bookings made outside these teams.
 
-**Refresh.** The BU1 view runs live through today, with a quarter-hourly cron that saves the business head's period windows and the last ten days into our own store so pages open in seconds. The Simple Sales view and the Unified preview are static: numbers are baked from each unit's own engine, bundled into the page, and checked by a script that opens every page, pop-up and filter combination looking for blank or broken cells. The Intervention view is rebuilt by a chain of scripts (pull, features, model, classify, tickets) and redeployed.
+**Refresh.** The BU1 view runs live through today, with a quarter-hourly cron that saves the business head's period windows and the last ten days into our own store so pages open in seconds. The Team lead, Seller and Manager dashboards and the Unified preview are static: numbers are baked from each unit's own engine, bundled into the page, and checked by a script that opens every page, pop-up and filter combination looking for blank or broken cells. The Intervention view is rebuilt by a chain of scripts (pull, features, model, classify, tickets) and redeployed.
 
-**Who sees what.** The BU1 view uses the BU1 dashboard's sign-in. Business heads of the other units get a session that opens only this page. Sellers, team leads and managers are scoped on the server: lead-level detail outside their scope is removed, while the numbers stay for the leaderboard. The Simple Sales view, the Intervention view and the Unified preview are shared internally; tickets and destination changes write only to our own store, never the company database.
+**Who sees what.** The BU1 view uses the BU1 dashboard's sign-in. Business heads of the other units get a session that opens only this page. Sellers, team leads and managers are scoped on the server: lead-level detail outside their scope is removed, while the numbers stay for the leaderboard. The role dashboards, the Intervention view and the Unified preview are shared internally; tickets and destination changes write only to our own store, never the company database.
 
 **Key rules.**
 - Pace is measured in working days (Monday to Saturday, minus company holidays). Required run rate = what is still needed ÷ working days left.
@@ -165,7 +159,7 @@ The asks came from several directions. I drew a command screen for BU1 and put i
 - **November 2026**: the CBO asked for one view instead of several sign-ins. A data-point sheet for the CBO, then a first mock-up that was set aside because it redrew a page that already worked. Two new sections went onto the Leadership page instead.
 - **November 2026**: the Unified Sales view mock-up across all three units, after leadership's point that the units were running like separate companies. Four rounds in a week: real numbers, a desktop-only dense layout, the worklist first, the Leadership filter bar, a static preview site.
 - **December 2026**: a research review of the Unified Sales view (a list of changes in three waves, each graded by the kind of evidence behind it), and the first wave built into the preview.
-- **December 2026**: the Simple Sales view for a business review, reconciling the BU1 view (breaches) and the [BU2 productivity view](productivity-view.md) into one question-led page per role. Five review rounds in two days cut it from advice to the issues themselves, top five first, then it went out to the team leads and managers for the business review.
+- **December 2026**: the Team lead, Seller and Manager dashboards for a business review, reconciling the BU1 view (breaches) and the [BU2 productivity view](productivity-view.md) into one question-led page per role. Five review rounds in two days cut it from advice to the issues themselves, top five first, then it went out to the team leads and managers for the business review.
 - **December 2026**: the Intervention view, built after a virtual time-and-motion study of the sales team, so managers stop reading every chat to find where to step in.
 
 ## My role
