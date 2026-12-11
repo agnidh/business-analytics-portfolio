@@ -61,11 +61,11 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 </tr>
 </table>
 
-## AI, product and service reliability
+## Finance, AI and product
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/call-quality.md"><img src="assets/screens/adoption-ozonetel.jpg" alt="Call-quality investigation: dialer operating context"></a><br><b><a href="case-studies/call-quality.md">Call quality: find the failure before blaming the seller</a></b><br>Trace seller and customer call legs, comparable time windows, immediate redials and recording evidence into a focused investigation for sales leaders and the dialer vendor.</td>
+<td width="50%" valign="top"><a href="case-studies/revenue-reconciliation.md"><img src="assets/screens/leadership-filter-margins.jpg" alt="Revenue and margin reconciliation"></a><br><b><a href="case-studies/revenue-reconciliation.md">One booking number the business can trust</a></b><br>Reconcile bookings, sold value, revenue and margin deal by deal, so founders, finance and sales leaders can explain every difference between their screens.</td>
 <td width="50%" valign="top"><a href="case-studies/ask-dory.md"><img src="assets/cards/ask-dory-inbox.jpg" alt="Ask Dory: an MCP server for Claude"></a><br><b><a href="case-studies/ask-dory.md">Ask Dory: an MCP server for Claude</a></b><br>Leaders could not reach the data behind the dashboards. Now they ask in their own Claude, with our glossary and rules built in, and get checked answers.</td>
 </tr>
 <tr>
