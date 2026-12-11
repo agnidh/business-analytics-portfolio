@@ -23,7 +23,7 @@ So the question was never "can Claude write SQL". It was three narrower ones. Ho
 ### Reach every source, read-only
 
 - **Four MCP servers on read-only logins**: Postgres, MongoDB, BigQuery and Metabase, whose key writes only to a sandbox and which I use to check my numbers against what teams already see.
-- **DoubleTick's own MCP server** for WhatsApp bots and accounts, where every change comes back as a preview first. I used it to diagnose and fix a live bot ([WhatsApp automation](whatsapp-automation.md)).
+- **DoubleTick's own MCP server** for WhatsApp bots and accounts, where every change comes back as a preview first. Every live change is reviewed before it is applied.
 - **Scripts for the rest**: the dialer and hotel catalogue APIs, the post-trip call database, Google Sheets and Slides. Anything that runs twice becomes a script that a later session reruns instead of rediscovering.
 
 ### Start every session from what we already know

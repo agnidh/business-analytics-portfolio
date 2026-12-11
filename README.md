@@ -61,11 +61,11 @@ The sales function, nearly 200 sellers with their team leads, managers and busin
 </tr>
 </table>
 
-## Automation, AI and product
+## AI, product and service reliability
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="case-studies/whatsapp-automation.md"><img src="assets/cards/diagram-bot-journey.jpg" alt="WhatsApp bots I designed"></a><br><b><a href="case-studies/whatsapp-automation.md">WhatsApp bots I designed</a></b><br>One WhatsApp journey from the first message to the trip: every flow, message and branch designed as one system, fixed through MCP and watched.</td>
+<td width="50%" valign="top"><a href="case-studies/call-quality.md"><img src="assets/screens/adoption-ozonetel.jpg" alt="Call-quality investigation: dialer operating context"></a><br><b><a href="case-studies/call-quality.md">Call quality: find the failure before blaming the seller</a></b><br>Trace seller and customer call legs, comparable time windows, immediate redials and recording evidence into a focused investigation for sales leaders and the dialer vendor.</td>
 <td width="50%" valign="top"><a href="case-studies/ask-dory.md"><img src="assets/cards/ask-dory-inbox.jpg" alt="Ask Dory: an MCP server for Claude"></a><br><b><a href="case-studies/ask-dory.md">Ask Dory: an MCP server for Claude</a></b><br>Leaders could not reach the data behind the dashboards. Now they ask in their own Claude, with our glossary and rules built in, and get checked answers.</td>
 </tr>
 <tr>
